@@ -1,0 +1,7 @@
+{
+  "bert_model_name": "bert-base-uncased",
+  "max_length": 256,
+  "batch_size": 32,
+  "pooling": "mean",
+  "device": "auto"
+}

@@ -1,0 +1,48 @@
+"""Maps `adapter:` names in the YAML config to model factories.
+
+Heavy libraries are imported lazily inside each factory, so running M1 never
+requires torch/transformers. Adding a model = write an adapter + add one entry here.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any, Mapping
+
+from benchmark_candidate.adapters.driven.models.catalog import ModelFactory
+from benchmark_candidate.application.ports.outbound.scoring_model import ScoringModel
+
+
+def _m1_tfidf_svm(name: str, config: Mapping[str, Any], root: Path) -> ScoringModel:
+    from benchmark_candidate.adapters.driven.models.m1_tfidf_svm import M1TfidfSvmModel
+
+    return M1TfidfSvmModel(name=name, **config.get("params", {}))
+
+
+def _m2_bert_catboost(name: str, config: Mapping[str, Any], root: Path) -> ScoringModel:
+    from benchmark_candidate.adapters.driven.models.m2_bert_catboost import M2BertCatBoostModel
+
+    return M2BertCatBoostModel(name=name, **config.get("params", {}))
+
+
+def _m3_deberta_gmu(name: str, config: Mapping[str, Any], root: Path) -> ScoringModel:
+    from benchmark_candidate.adapters.driven.models.m3_deberta_gmu import M3DebertaGmuModel
+
+    return M3DebertaGmuModel(name=name, **config.get("params", {}))
+
+
+def _precomputed(name: str, config: Mapping[str, Any], root: Path) -> ScoringModel:
+    from benchmark_candidate.adapters.driven.models.precomputed_predictions import PrecomputedPredictionsModel
+
+    files = config["predictions"]
+    files = [files] if isinstance(files, str) else list(files)
+    return PrecomputedPredictionsModel(name=name, prediction_files=[root / f for f in files])
+
+
+MODEL_FACTORIES: Mapping[str, ModelFactory] = {
+    "m1_tfidf_svm": _m1_tfidf_svm,
+    "m2_bert_catboost": _m2_bert_catboost,
+    "m3_deberta_gmu": _m3_deberta_gmu,
+    "precomputed": _precomputed,
+    # "m4_tabllm_lora": ...,
+}

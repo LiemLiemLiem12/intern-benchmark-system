@@ -1,0 +1,2 @@
+[console_scripts]
+bc = benchmark_candidate.adapters.driving.cli.main:main

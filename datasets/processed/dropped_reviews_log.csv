@@ -1,0 +1,7 @@
+split,review_id,reason,snippet
+test,20135,off_domain:complaints from the teachers,"the student Murray does not have great abilities, it is a problem really his qualities have not been revealed and he has many complaints fro"
+test,20221,off_domain:saw the ice,"Deon had a great game. He saw the ice well, which resulted in two goals. However, his attitude and emotions continue to get the best of him,"
+test,20111,too_short_or_cross_split_dup,"[INTERN] has shown a high aptitude for his work. He consistently performs tasks with a high level of quality. Unfortunately, he has had a ha"
+test,20067,off_domain:representative of the national science fair,"Isabelle is an attentive girl, she has a lot of future, we hope she knows how to take advantage of her great ideas and knowledge in her favo"
+train,285,off_domain:defense end,Isobel Foster. What a player to have. Easily one of the worse player that I have ever coached. He does not give enough effort on the defense
+train,87,off_domain:while he was studying in college,Even my friend deepen graduated from college he could not find a suitable job. He doesn't concentrated on the subject while he was studying 

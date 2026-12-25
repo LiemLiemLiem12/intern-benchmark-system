@@ -1,0 +1,108 @@
+{
+  "splits": {
+    "test": {
+      "count": 221,
+      "labels": {
+        "End_No_Offer": 77,
+        "Extend_Internship": 76,
+        "Convert_Fulltime": 68
+      },
+      "departments": {
+        "HR": 25,
+        "Legal": 24,
+        "Sales": 25,
+        "Finance": 24,
+        "Engineering": 25,
+        "Operations": 24,
+        "Marketing": 24,
+        "Customer Support": 25,
+        "IT": 25
+      },
+      "profiles": {
+        "Consistent": 182,
+        "Leniency_Bias": 16,
+        "Strict_Bias": 8,
+        "Late_Bloomer": 15
+      }
+    },
+    "val": {
+      "count": 116,
+      "labels": {
+        "End_No_Offer": 46,
+        "Extend_Internship": 38,
+        "Convert_Fulltime": 32
+      },
+      "departments": {
+        "IT": 12,
+        "Marketing": 12,
+        "Legal": 14,
+        "Finance": 13,
+        "HR": 14,
+        "Operations": 13,
+        "Customer Support": 12,
+        "Engineering": 14,
+        "Sales": 12
+      },
+      "profiles": {
+        "Consistent": 93,
+        "Leniency_Bias": 11,
+        "Strict_Bias": 8,
+        "Late_Bloomer": 4
+      }
+    },
+    "train": {
+      "count": 654,
+      "labels": {
+        "End_No_Offer": 256,
+        "Extend_Internship": 205,
+        "Convert_Fulltime": 193
+      },
+      "departments": {
+        "HR": 73,
+        "Legal": 73,
+        "Customer Support": 73,
+        "Finance": 72,
+        "Sales": 72,
+        "Operations": 73,
+        "Marketing": 72,
+        "Engineering": 73,
+        "IT": 73
+      },
+      "profiles": {
+        "Consistent": 529,
+        "Leniency_Bias": 70,
+        "Strict_Bias": 30,
+        "Late_Bloomer": 25
+      }
+    }
+  },
+  "cleaning": {
+    "total_raw_reviews": 997,
+    "dropped_off_domain": 5,
+    "dropped_short_or_dup": 1,
+    "scrubbed_label_leakage_phrases": 4,
+    "final_total_records": 991,
+    "overall_profiles": {
+      "Consistent": 804,
+      "Leniency_Bias": 97,
+      "Strict_Bias": 46,
+      "Late_Bloomer": 44
+    },
+    "overall_labels": {
+      "End_No_Offer": 379,
+      "Extend_Internship": 319,
+      "Convert_Fulltime": 293
+    },
+    "overall_departments": {
+      "HR": 112,
+      "Legal": 111,
+      "Customer Support": 110,
+      "Finance": 109,
+      "Sales": 109,
+      "Operations": 110,
+      "Marketing": 108,
+      "Engineering": 112,
+      "IT": 110
+    }
+  }
+}

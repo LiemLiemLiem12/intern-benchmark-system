@@ -1,0 +1,45 @@
+# Local run. Paths are relative to the project root (the parent of `configs/`).
+paths:
+  processed_dir: datasets/processed
+  runs_dir: runs
+
+seed: 42
+
+bootstrap:
+  resamples: 1000
+
+models:
+  m1:
+    adapter: m1_tfidf_svm
+    params:
+      c_grid: [0.1, 0.3, 1.0, 3.0]
+      ngram_range: [1, 2]
+      min_df: 2
+      calibration_cv: 5
+      seed: 42
+
+  m2:
+    adapter: m2_bert_catboost
+    params:
+      bert_model_name: bert-base-uncased
+      max_length: 256
+      batch_size: 32
+      pooling: mean
+      iterations: 1000
+      learning_rate: 0.05
+      depth_grid: [4, 6]
+      l2_leaf_reg: 3.0
+      early_stopping_rounds: 50
+      seed: 42
+      device: auto
+
+  # M3-M4 are trained on Colab (configs/colab.yaml) and exported to runs/predictions/.
+  # After downloading those CSVs, enable them locally with the `precomputed` adapter:
+  #
+  # m3:
+  #   adapter: precomputed
+  #   predictions: [runs/predictions/m3_val.csv, runs/predictions/m3_test.csv]
+  #
+  # m4:
+  #   adapter: precomputed
+  #   predictions: [runs/predictions/m4_val.csv, runs/predictions/m4_test.csv]

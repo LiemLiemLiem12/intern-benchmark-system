@@ -1,0 +1,992 @@
+candidate_id,split,source_review_id,source_intern_id,source_ext_emp_id,source_ibm_emp_no,nine_box_category,performance_class,potential_class,reviewed_human,pairing_profile,is_domain_specific_text,scrubbed_label_leak,decision_label
+CAND_0001,test,20051,INT4489,93911,331,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0002,test,20214,INT1840,2979,401,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0003,test,20213,INT3284,55815,909,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0004,test,20212,INT2255,67422,1024,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,True,False,End_No_Offer
+CAND_0005,test,20186,INT1351,63474,41,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0006,test,20173,INT6158,483,1024,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0007,test,20172,INT7748,72399,783,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0008,test,20170,INT8767,28809,1734,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,True,False,End_No_Offer
+CAND_0009,test,20141,INT7456,3385,1489,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0010,test,20133,INT5906,859,366,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0011,test,20130,INT9366,59485,55,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0012,test,20129,INT3804,77021,1080,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0013,test,20171,INT1733,4443,367,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0014,test,20127,INT7191,7251,593,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0015,test,20128,INT5304,46515,1927,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0016,test,20058,INT7687,4399,112,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0017,test,20059,INT5275,17359,939,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0018,test,20060,INT0530,65375,1280,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0019,test,20085,INT0806,15194,1784,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0020,test,20057,INT7657,77369,77,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0021,test,20088,INT7446,79861,812,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0022,test,20099,INT2594,48381,1185,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Leniency_Bias,True,False,End_No_Offer
+CAND_0023,test,20100,INT0555,88216,70,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0024,test,20126,INT6125,20334,199,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0025,test,20087,INT3063,40466,521,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0026,test,20149,INT0120,81178,27,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,True,False,End_No_Offer
+CAND_0027,test,20174,INT8897,52429,1074,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0028,test,20175,INT7087,92142,584,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0029,test,20179,INT0701,17251,1779,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0030,test,20216,INT7255,75330,1165,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0031,test,20227,INT5326,79782,1974,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,True,False,End_No_Offer
+CAND_0032,test,20219,INT5234,30162,164,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0033,test,20231,INT3268,16387,520,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0034,test,20232,INT4948,43300,100,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0035,test,20053,INT2665,39217,880,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0036,test,20217,INT9635,3697,1801,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,True,False,End_No_Offer
+CAND_0037,test,20075,INT5520,74257,622,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0038,test,20132,INT6838,92399,566,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0039,test,20134,INT1973,18128,292,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0040,test,20016,INT1582,13272,1893,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0041,test,20020,INT3857,64906,243,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0042,test,20050,INT8373,10046,1619,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0043,test,20065,INT2691,4587,121,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0044,test,20015,INT5709,40598,2010,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0045,test,20091,INT4123,8505,1315,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0046,test,20093,INT0138,88426,1956,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0047,test,20094,INT6600,42720,2055,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0048,test,20096,INT3807,4839,584,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0049,test,20114,INT7302,23683,36,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,True,False,End_No_Offer
+CAND_0050,test,20223,INT5422,2932,1760,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Strict_Bias,False,False,Extend_Internship
+CAND_0051,test,180,INT4890,83425,1273,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0052,test,205,INT2068,18248,215,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0053,test,234,INT8677,58257,72,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0054,test,254,INT8961,52135,1099,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Strict_Bias,False,False,Extend_Internship
+CAND_0055,test,20182,INT2779,19580,648,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0056,test,429,INT4610,65666,1716,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0057,test,487,INT7851,33009,1179,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0058,test,10011,INT3918,61645,299,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0059,test,250,INT4248,45695,709,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0060,test,20180,INT1120,79165,1554,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0061,test,20097,INT7590,74006,1555,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,True,False,Extend_Internship
+CAND_0062,test,20159,INT1134,92319,175,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0063,test,20052,INT6460,3422,970,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0064,test,20054,INT1894,67280,159,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Strict_Bias,False,False,Extend_Internship
+CAND_0065,test,20055,INT1220,45991,77,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Strict_Bias,False,False,Extend_Internship
+CAND_0066,test,20056,INT9404,95827,1661,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0067,test,20014,INT1107,31108,615,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Strict_Bias,False,False,Extend_Internship
+CAND_0068,test,20177,INT1468,81373,401,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0069,test,20136,INT3146,52747,1915,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0070,test,20138,INT2384,73642,1718,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,True,False,Extend_Internship
+CAND_0071,test,20139,INT8951,43930,1929,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0072,test,20140,INT0483,93114,577,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0073,test,20109,INT7166,53530,704,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,True,Extend_Internship
+CAND_0074,test,20185,INT4153,83881,856,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0075,test,20225,INT8684,38684,959,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0076,test,20226,INT6797,26991,940,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0077,test,20228,INT8518,34581,1244,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0078,test,20030,INT5374,45163,449,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0079,test,66,INT2737,96382,2021,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0080,test,20156,INT1244,47426,1945,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0081,test,20200,INT8027,63203,287,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0082,test,40,INT1626,41315,819,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0083,test,20184,INT5682,78220,2020,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0084,test,20031,INT6710,34127,1614,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0085,test,20199,INT6259,17991,1283,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0086,test,20183,INT6685,35410,1114,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,True,False,End_No_Offer
+CAND_0087,test,20145,INT5295,67931,830,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0088,test,20160,INT2349,1916,183,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0089,test,20017,INT1794,72899,1390,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0090,test,20029,INT5440,63135,1185,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0091,test,20071,INT9445,68373,252,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0092,test,20073,INT1334,39924,1762,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0093,test,20061,INT6160,6382,200,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0094,test,20098,INT6052,46455,1625,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0095,test,20102,INT2802,12235,1909,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0096,test,20143,INT6359,61205,1678,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0097,test,20144,INT5187,37562,1969,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0098,test,20074,INT0325,18419,667,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0099,test,20176,INT2631,47817,2016,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Leniency_Bias,False,False,Extend_Internship
+CAND_0100,test,20147,INT9230,75011,1577,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0101,test,20150,INT3822,14694,374,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0102,test,20153,INT2763,60634,554,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0103,test,20189,INT7771,3136,1333,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0104,test,20146,INT2447,70317,1481,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,True,End_No_Offer
+CAND_0105,test,20191,INT8069,95675,591,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0106,test,20210,INT2151,75721,997,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0107,test,20215,INT3585,28986,1435,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,True,False,Extend_Internship
+CAND_0108,test,20218,INT0086,52142,216,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Leniency_Bias,False,False,Extend_Internship
+CAND_0109,test,20190,INT8666,96571,1480,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0110,test,20131,INT0393,62429,1970,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0111,test,20107,INT5396,96966,1924,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Leniency_Bias,False,False,Extend_Internship
+CAND_0112,test,20106,INT1063,90242,450,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Leniency_Bias,False,False,Extend_Internship
+CAND_0113,test,20018,INT7731,1455,281,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,End_No_Offer
+CAND_0114,test,20049,INT8284,71354,1306,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0115,test,20062,INT4534,68377,15,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0116,test,20063,INT0387,34732,499,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0117,test,20064,INT2317,78528,904,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0118,test,20011,INT7628,33654,592,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,True,False,Extend_Internship
+CAND_0119,test,20077,INT1390,39694,847,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Leniency_Bias,False,False,Extend_Internship
+CAND_0120,test,20092,INT4134,11093,1096,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0121,test,20103,INT9704,3874,1215,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,True,False,Extend_Internship
+CAND_0122,test,20104,INT3793,64178,1117,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0123,test,20066,INT4180,58128,57,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0124,test,20188,INT9103,32484,13,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,True,False,Convert_Fulltime
+CAND_0125,test,20192,INT7181,6280,1529,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0126,test,20193,INT5016,65571,138,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0127,test,20194,INT0965,52790,1402,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0128,test,20208,INT4936,67172,1862,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0129,test,20229,INT6337,96898,600,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0130,test,20233,INT5716,63095,1583,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,True,False,Convert_Fulltime
+CAND_0131,test,20117,INT8336,4011,316,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0132,test,20120,INT5536,38900,939,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0133,test,20187,INT3079,99835,1608,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0134,test,20224,INT6305,7506,1046,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Strict_Bias,False,False,Extend_Internship
+CAND_0135,test,20181,INT9141,2853,887,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0136,test,20152,INT5501,10373,1970,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0137,test,20151,INT2112,56737,1546,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0138,test,20025,INT5092,21610,1576,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0139,test,20026,INT1763,40602,321,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0140,test,20027,INT8057,67865,1318,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,True,False,Convert_Fulltime
+CAND_0141,test,20039,INT6446,24404,888,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0142,test,20040,INT8658,44300,683,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0143,test,20038,INT4289,11931,677,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Extend_Internship
+CAND_0144,test,20116,INT9843,1487,722,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0145,test,20121,INT8973,78469,1737,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0146,test,20137,INT6771,2009,1882,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Extend_Internship
+CAND_0147,test,20110,INT0714,55508,373,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0148,test,507,INT0179,71973,1547,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Consistent,False,False,Extend_Internship
+CAND_0149,test,500,INT6206,10610,1560,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Consistent,False,False,Extend_Internship
+CAND_0150,test,505,INT4819,48735,1048,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0151,test,506,INT1569,36425,1465,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0152,test,509,INT1620,64658,1052,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0153,test,524,INT9676,5904,323,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0154,test,516,INT5204,74468,1869,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Consistent,False,False,Extend_Internship
+CAND_0155,test,518,INT3201,77993,297,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0156,test,519,INT3760,34138,416,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Consistent,False,False,Extend_Internship
+CAND_0157,test,520,INT8563,38819,1598,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,End_No_Offer
+CAND_0158,test,492,INT0780,63239,1405,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0159,test,513,INT8292,90387,500,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Consistent,False,False,Extend_Internship
+CAND_0160,test,529,INT6394,64082,1969,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0161,test,533,INT9869,97486,981,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Consistent,False,False,Extend_Internship
+CAND_0162,test,327,INT1635,3174,201,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0163,test,20072,INT0213,88221,762,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0164,test,20113,INT4673,77325,902,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Consistent,False,False,Extend_Internship
+CAND_0165,test,20158,INT0337,31464,359,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0166,test,20198,INT2815,63008,416,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0167,test,20201,INT0764,30824,1473,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Consistent,False,False,Extend_Internship
+CAND_0168,test,20230,INT7414,31912,1356,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0169,test,121,INT2486,12304,1294,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0170,test,10030,INT5313,76881,1613,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0171,test,10110,INT2711,52598,1703,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Consistent,False,False,Extend_Internship
+CAND_0172,test,10196,INT6124,92616,1815,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Consistent,False,False,Extend_Internship
+CAND_0173,test,375,INT8106,71163,439,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0174,test,511,INT8909,66889,1941,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Leniency_Bias,False,False,Convert_Fulltime
+CAND_0175,test,20035,INT2369,60110,306,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0176,test,358,INT2460,72129,1152,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0177,test,20037,INT2051,74862,1541,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0178,test,219,INT4475,81883,738,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0179,test,20115,INT6308,31075,1461,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0180,test,20206,INT5997,70016,1286,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0181,test,20164,INT7193,69360,1903,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0182,test,20163,INT6822,88375,747,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0183,test,20162,INT7526,50980,1803,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0184,test,20161,INT5832,94700,1691,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,True,Convert_Fulltime
+CAND_0185,test,20203,INT5882,50176,1533,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0186,test,206,INT1561,82457,1659,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0187,test,20148,INT8173,53504,590,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0188,test,20155,INT9452,20513,386,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0189,test,20118,INT3827,53271,787,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0190,test,20036,INT3404,1002,1547,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0191,test,20076,INT0449,54656,1833,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0192,test,20070,INT1372,17054,1909,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,True,False,Convert_Fulltime
+CAND_0193,test,20069,INT0329,63367,984,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,True,False,Convert_Fulltime
+CAND_0194,test,20204,INT1628,1478,434,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0195,test,20205,INT7884,44334,974,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0196,test,20119,INT8651,91139,1621,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0197,test,20209,INT0889,94541,1118,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0198,test,20207,INT9642,2155,1691,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0199,test,20196,INT6711,50658,534,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,True,False,Convert_Fulltime
+CAND_0200,test,20169,INT6439,86010,1594,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0201,test,20168,INT7099,46165,820,"Category 9: 'Star' (High performance, High potential)",2,2,True,Strict_Bias,False,False,Convert_Fulltime
+CAND_0202,test,20165,INT7792,89163,1955,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0203,test,20166,INT4370,40430,1352,"Category 9: 'Star' (High performance, High potential)",2,2,True,Strict_Bias,True,False,Convert_Fulltime
+CAND_0204,test,20033,INT4012,8817,253,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0205,test,20034,INT8080,49651,645,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,True,False,Extend_Internship
+CAND_0206,test,20041,INT0727,65253,498,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0207,test,20042,INT4864,84073,2018,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0208,test,20068,INT0529,53361,68,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0209,test,20078,INT7381,95096,1681,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0210,test,20080,INT4891,42359,177,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0211,test,20167,INT9636,19515,1594,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,True,False,Convert_Fulltime
+CAND_0212,test,20081,INT0995,2070,897,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Extend_Internship
+CAND_0213,test,20084,INT1864,73651,1903,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0214,test,20112,INT3408,89114,1547,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0215,test,20122,INT7394,26219,1225,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0216,test,20123,INT9633,35432,7,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,True,Convert_Fulltime
+CAND_0217,test,20124,INT3858,65556,303,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0218,test,20125,INT6735,63526,1127,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0219,test,20154,INT5224,84828,961,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0220,test,20083,INT1347,94361,1525,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0221,test,20082,INT6424,18648,507,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,True,False,Convert_Fulltime
+CAND_0222,val,10046,INT0121,52764,137,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0223,val,10002,INT7737,92769,90,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0224,val,10001,INT3759,90398,1210,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0225,val,86,INT5792,22520,175,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0226,val,84,INT6045,2130,2036,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0227,val,78,INT9540,72897,1203,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0228,val,20046,INT5606,62827,1196,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0229,val,10223,INT0794,65547,1111,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0230,val,10209,INT9922,552,734,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0231,val,10206,INT4051,28415,1779,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0232,val,10170,INT0116,7149,764,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0233,val,72,INT3341,40740,1185,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0234,val,416,INT7269,34745,316,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,True,False,End_No_Offer
+CAND_0235,val,23,INT5954,6380,848,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0236,val,34,INT5878,30886,1099,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0237,val,48,INT1771,1310,1128,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0238,val,49,INT0559,67539,1784,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0239,val,174,INT5330,31247,1704,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0240,val,169,INT0953,87080,47,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0241,val,10175,INT0089,78597,2015,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0242,val,20008,INT4926,21633,1026,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0243,val,10211,INT1496,78761,481,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0244,val,10114,INT2337,79078,1255,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0245,val,10060,INT6053,32803,568,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0246,val,92,INT2845,48436,1080,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0247,val,128,INT3768,34903,579,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0248,val,127,INT5690,75671,1329,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0249,val,129,INT9376,95911,1739,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0250,val,133,INT6544,88438,2010,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0251,val,130,INT0566,24148,1435,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0252,val,10096,INT9713,7712,1944,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Strict_Bias,False,False,Extend_Internship
+CAND_0253,val,10179,INT3170,19986,1402,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0254,val,10178,INT9080,68022,1935,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0255,val,10133,INT4530,97283,339,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0256,val,10057,INT0656,56886,1835,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0257,val,236,INT6088,50615,1961,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0258,val,194,INT9818,51060,1367,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0259,val,188,INT2599,59329,1597,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0260,val,210,INT8552,64922,1622,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0261,val,228,INT2004,11558,1714,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0262,val,227,INT3441,95113,1779,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0263,val,226,INT1914,19262,2062,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0264,val,398,INT8158,23940,426,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0265,val,391,INT0248,82734,996,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0266,val,320,INT4510,55947,1007,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0267,val,503,INT8142,1436,635,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0268,val,10101,INT1467,73513,546,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0269,val,10063,INT3220,11464,725,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0270,val,10017,INT2407,91707,859,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0271,val,270,INT5969,73005,1529,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0272,val,82,INT4911,31901,75,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0273,val,287,INT4470,53841,1166,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0274,val,289,INT5253,56630,1379,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,True,False,End_No_Offer
+CAND_0275,val,314,INT2321,90642,304,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0276,val,288,INT7372,78903,1409,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0277,val,300,INT8545,60985,1989,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0278,val,483,INT6628,23703,1733,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Leniency_Bias,False,False,Extend_Internship
+CAND_0279,val,550,INT6392,50703,496,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0280,val,521,INT8404,32364,258,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Leniency_Bias,False,False,Extend_Internship
+CAND_0281,val,451,INT2399,61889,1955,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0282,val,409,INT0467,30772,2022,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,End_No_Offer
+CAND_0283,val,10171,INT5389,96027,1344,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0284,val,10143,INT6770,92394,499,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0285,val,10103,INT3848,75313,256,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0286,val,345,INT4985,88612,1257,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Leniency_Bias,False,False,Extend_Internship
+CAND_0287,val,356,INT8844,29017,387,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,True,False,Extend_Internship
+CAND_0288,val,341,INT9243,55396,247,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0289,val,197,INT9708,30195,1577,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0290,val,117,INT3570,23047,498,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Leniency_Bias,False,False,Extend_Internship
+CAND_0291,val,114,INT3534,64949,58,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0292,val,390,INT3693,60379,1034,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0293,val,393,INT5485,80230,8,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0294,val,479,INT5151,25695,1609,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0295,val,474,INT3119,5361,1893,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0296,val,10068,INT5643,41095,84,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Extend_Internship
+CAND_0297,val,473,INT7522,40115,1783,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0298,val,472,INT3121,57752,1109,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Strict_Bias,False,False,Convert_Fulltime
+CAND_0299,val,20178,INT1346,45408,510,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0300,val,468,INT5183,79096,635,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,True,False,Convert_Fulltime
+CAND_0301,val,420,INT3384,12377,1815,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Strict_Bias,False,False,Convert_Fulltime
+CAND_0302,val,241,INT1315,79722,299,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0303,val,217,INT9060,63390,1751,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0304,val,440,INT8025,45336,1533,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0305,val,453,INT1822,96940,1998,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0306,val,10072,INT7932,42560,522,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,False,False,End_No_Offer
+CAND_0307,val,10112,INT3316,27187,1304,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,False,False,Extend_Internship
+CAND_0308,val,10155,INT1729,52538,1034,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,False,False,Extend_Internship
+CAND_0309,val,535,INT4293,98660,1979,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0310,val,542,INT4960,15593,1472,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Consistent,False,False,Extend_Internship
+CAND_0311,val,10118,INT4526,33726,1140,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0312,val,10115,INT1509,70899,429,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0313,val,10160,INT8784,50730,1968,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Extend_Internship
+CAND_0314,val,564,INT9610,97572,624,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0315,val,607,INT9554,68480,692,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Leniency_Bias,False,False,Convert_Fulltime
+CAND_0316,val,576,INT2458,26223,626,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0317,val,575,INT0328,23863,228,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0318,val,497,INT2533,36671,254,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0319,val,495,INT2281,9192,1580,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0320,val,606,INT7216,15079,1757,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0321,val,599,INT5706,96379,1283,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0322,val,701,INT4264,92711,758,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,True,False,Convert_Fulltime
+CAND_0323,val,692,INT0742,45837,1797,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0324,val,696,INT8082,47873,1467,"Category 9: 'Star' (High performance, High potential)",2,2,False,Strict_Bias,False,False,Convert_Fulltime
+CAND_0325,val,10039,INT0695,13266,1382,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0326,val,10204,INT3003,38594,1096,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Extend_Internship
+CAND_0327,val,10122,INT8821,5258,905,"Category 9: 'Star' (High performance, High potential)",2,2,False,Strict_Bias,False,False,Extend_Internship
+CAND_0328,val,10121,INT7565,56637,1097,"Category 9: 'Star' (High performance, High potential)",2,2,False,Strict_Bias,False,False,Extend_Internship
+CAND_0329,val,10078,INT8121,9052,1445,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Extend_Internship
+CAND_0330,val,646,INT5681,46554,1286,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Extend_Internship
+CAND_0331,val,459,INT8611,49034,56,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0332,val,435,INT0912,98081,336,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0333,val,653,INT6636,26682,960,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0334,val,656,INT5828,86269,1480,"Category 9: 'Star' (High performance, High potential)",2,2,False,Strict_Bias,False,False,Convert_Fulltime
+CAND_0335,val,680,INT4782,34553,1029,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0336,val,658,INT9092,98796,1763,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0337,val,20024,INT2218,75836,404,"Category 9: 'Star' (High performance, High potential)",2,2,True,Strict_Bias,False,False,Convert_Fulltime
+CAND_0338,train,1,INT2221,16325,1801,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0339,train,10045,INT7897,39323,1148,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0340,train,10044,INT8277,97745,566,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0341,train,10005,INT6941,17636,613,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0342,train,10004,INT4117,70193,1252,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,True,False,End_No_Offer
+CAND_0343,train,326,INT8613,45130,1165,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0344,train,264,INT6779,37338,1074,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0345,train,158,INT0256,28253,1564,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0346,train,155,INT4789,59364,952,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0347,train,153,INT9114,89504,1609,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0348,train,85,INT5677,75025,316,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0349,train,83,INT0257,83955,1572,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0350,train,81,INT2732,58125,1016,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0351,train,80,INT7296,21609,214,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0352,train,79,INT2888,15653,527,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0353,train,77,INT7078,92470,1435,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0354,train,76,INT3331,6550,548,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0355,train,75,INT0800,92360,927,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0356,train,10047,INT9204,1720,521,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0357,train,74,INT9412,35621,55,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0358,train,10048,INT4787,66219,1073,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0359,train,10084,INT4861,75659,1801,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0360,train,20047,INT7270,27703,351,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0361,train,20045,INT6365,88412,104,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0362,train,20043,INT2803,82251,143,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,True,False,End_No_Offer
+CAND_0363,train,20028,INT4216,96405,243,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0364,train,20005,INT2217,70901,1760,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0365,train,20003,INT2717,73841,455,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0366,train,20002,INT5850,14665,1956,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0367,train,20001,INT9299,895,1779,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0368,train,10210,INT5820,4632,566,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0369,train,10208,INT8859,43527,1119,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0370,train,10207,INT7100,6393,315,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0371,train,10169,INT0404,65972,568,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0372,train,10168,INT2270,74167,1419,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0373,train,10167,INT2601,23473,117,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0374,train,10140,INT1229,23366,316,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0375,train,10127,INT7436,82038,215,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0376,train,10126,INT4734,11504,453,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0377,train,10125,INT5670,87033,235,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0378,train,10087,INT9732,76919,1111,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0379,train,10085,INT7143,58854,481,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0380,train,10059,INT8989,73981,496,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0381,train,70,INT5574,84042,1026,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0382,train,33,INT6427,34867,1944,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0383,train,32,INT4652,16671,1619,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0384,train,31,INT6239,12585,580,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0385,train,30,INT2766,89287,27,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0386,train,29,INT5455,81534,1650,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0387,train,28,INT5279,96945,1165,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0388,train,26,INT2993,92001,991,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0389,train,25,INT5065,18348,1716,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0390,train,24,INT1434,42114,1296,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0391,train,22,INT8328,76618,1277,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0392,train,21,INT5393,42242,1297,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0393,train,20,INT4575,97858,1522,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0394,train,18,INT9195,80065,1433,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0395,train,17,INT4484,42716,2010,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0396,train,16,INT9199,79475,1296,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0397,train,15,INT2416,24193,1554,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0398,train,71,INT7502,92443,1937,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0399,train,13,INT2313,24412,243,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0400,train,12,INT3250,55942,1966,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0401,train,10,INT1640,25270,952,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0402,train,9,INT6795,56881,2036,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0403,train,6,INT7696,60955,363,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0404,train,3,INT1684,60528,2062,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0405,train,2,INT3038,51954,665,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0406,train,35,INT9327,37174,1981,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0407,train,14,INT4818,46800,2056,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0408,train,37,INT5492,95054,1367,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0409,train,36,INT4452,92089,1718,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0410,train,69,INT0685,80250,1929,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0411,train,68,INT3323,47002,442,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0412,train,67,INT0479,4528,616,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0413,train,63,INT1900,10321,593,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0414,train,62,INT1415,51607,1619,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0415,train,61,INT9777,41615,1754,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0416,train,60,INT8381,96633,1915,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0417,train,58,INT2697,54078,1460,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0418,train,57,INT0462,92158,956,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0419,train,56,INT4877,83216,481,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0420,train,55,INT3357,32169,455,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0421,train,54,INT6386,59497,1318,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0422,train,65,INT7676,16918,655,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0423,train,52,INT6702,1192,2062,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0424,train,53,INT9231,76637,1564,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0425,train,39,INT2264,41214,2060,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0426,train,38,INT8590,17587,776,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0427,train,43,INT2843,19737,446,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0428,train,44,INT2354,96295,959,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0429,train,41,INT8979,38433,1210,"Category 1: 'Risk' (Low performance, Low potential)",0,0,True,Consistent,False,False,End_No_Offer
+CAND_0430,train,47,INT6925,13578,789,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0431,train,50,INT1089,48370,411,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0432,train,45,INT4969,20118,783,"Category 1: 'Risk' (Low performance, Low potential)",0,0,False,Consistent,False,False,End_No_Offer
+CAND_0433,train,218,INT1637,40390,1369,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0434,train,259,INT7230,61902,1966,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0435,train,209,INT8737,83755,363,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0436,train,176,INT9402,26052,1578,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0437,train,175,INT2016,28159,274,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0438,train,173,INT4706,91179,1256,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,True,False,End_No_Offer
+CAND_0439,train,172,INT2971,96006,182,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0440,train,171,INT6747,30001,499,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Leniency_Bias,True,False,End_No_Offer
+CAND_0441,train,164,INT9409,64642,1216,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0442,train,166,INT9026,65057,1088,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0443,train,165,INT6653,8055,1662,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0444,train,163,INT7507,1467,1662,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,True,False,End_No_Offer
+CAND_0445,train,162,INT5972,9938,1669,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0446,train,161,INT7814,90630,366,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0447,train,321,INT2598,34670,215,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0448,train,160,INT6917,24991,1605,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,True,False,End_No_Offer
+CAND_0449,train,170,INT1652,40506,833,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0450,train,380,INT1360,61564,951,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0451,train,490,INT3639,55012,1555,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0452,train,157,INT7252,44089,1172,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0453,train,20010,INT9873,85131,477,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0454,train,20009,INT0942,20139,433,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,True,False,End_No_Offer
+CAND_0455,train,10215,INT7754,57727,1650,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0456,train,10214,INT8941,89502,1165,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0457,train,10212,INT6137,89887,431,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0458,train,388,INT6340,94757,1016,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0459,train,10174,INT4589,4747,1827,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0460,train,10088,INT1398,26948,1433,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0461,train,10053,INT9898,7372,568,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0462,train,10052,INT8143,88784,959,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0463,train,10051,INT9596,3688,256,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0464,train,10008,INT7646,32290,925,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0465,train,10006,INT8355,1609,463,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0466,train,10132,INT1036,33823,792,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0467,train,156,INT8588,72640,1696,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0468,train,98,INT5758,96870,1433,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0469,train,152,INT3412,31535,12,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0470,train,122,INT4200,70384,19,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0471,train,120,INT9333,53112,959,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0472,train,118,INT2060,81954,340,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0473,train,116,INT2311,15773,1080,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0474,train,115,INT1760,72218,569,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0475,train,112,INT9565,33321,1619,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0476,train,111,INT2867,83051,1960,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0477,train,110,INT9095,27884,47,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0478,train,123,INT5740,49336,2010,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0479,train,108,INT1194,34184,12,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0480,train,104,INT2690,21220,151,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0481,train,101,INT0331,8612,593,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0482,train,99,INT1437,80011,1315,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0483,train,94,INT1590,11380,1684,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0484,train,89,INT1858,87182,366,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0485,train,88,INT0894,14470,783,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0486,train,154,INT5267,16309,137,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0487,train,105,INT9302,30141,1669,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0488,train,125,INT7149,93619,568,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0489,train,51,INT4908,53323,1880,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0490,train,150,INT4663,79240,1905,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0491,train,149,INT0463,62885,1196,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,True,False,End_No_Offer
+CAND_0492,train,148,INT3349,2649,1827,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0493,train,147,INT8664,35833,615,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0494,train,146,INT2227,21970,1719,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0495,train,145,INT8217,2906,230,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0496,train,142,INT4751,74745,19,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0497,train,141,INT7210,55901,145,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,True,False,End_No_Offer
+CAND_0498,train,151,INT1660,59550,1402,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0499,train,139,INT1264,49876,1263,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0500,train,138,INT0570,6573,1188,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0501,train,136,INT0602,59782,454,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0502,train,134,INT7617,54138,1960,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0503,train,132,INT7975,48343,796,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,False,Consistent,False,False,End_No_Offer
+CAND_0504,train,140,INT9589,42428,1374,"Category 2: 'Average performer' (Moderate performance, Low potential)",1,0,True,Consistent,False,False,End_No_Offer
+CAND_0505,train,255,INT7753,95117,954,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0506,train,256,INT9183,95550,872,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0507,train,260,INT9942,24353,2034,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0508,train,258,INT9520,88654,579,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,True,False,Extend_Internship
+CAND_0509,train,253,INT6558,71022,648,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0510,train,261,INT7612,65219,721,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0511,train,257,INT7366,7018,548,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0512,train,252,INT9480,90187,1722,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0513,train,246,INT7980,19751,1893,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0514,train,249,INT9517,85597,366,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0515,train,247,INT2608,51274,1612,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0516,train,245,INT9521,31068,1489,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Strict_Bias,False,False,Extend_Internship
+CAND_0517,train,244,INT5817,53608,579,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0518,train,243,INT0181,73724,1202,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Strict_Bias,False,False,Extend_Internship
+CAND_0519,train,242,INT6000,21829,1277,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Strict_Bias,False,False,Extend_Internship
+CAND_0520,train,262,INT9630,44399,615,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Strict_Bias,False,False,Extend_Internship
+CAND_0521,train,239,INT1090,63001,1650,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0522,train,251,INT5124,17528,33,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0523,train,10009,INT0453,96480,833,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0524,train,10013,INT5951,35038,478,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0525,train,238,INT8576,24698,838,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0526,train,10220,INT0723,76653,142,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,True,False,Extend_Internship
+CAND_0527,train,10219,INT9375,88659,104,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0528,train,10216,INT5257,62919,1744,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0529,train,10180,INT6684,31954,2013,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0530,train,10137,INT5353,61129,1221,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0531,train,10012,INT5503,93284,309,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Strict_Bias,True,False,Extend_Internship
+CAND_0532,train,10136,INT1223,30445,1210,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,True,Consistent,False,False,Extend_Internship
+CAND_0533,train,10095,INT8012,41404,230,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0534,train,10094,INT1761,50209,956,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0535,train,10093,INT9992,30610,1210,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Strict_Bias,False,False,Extend_Internship
+CAND_0536,train,10092,INT0623,67052,1915,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0537,train,10056,INT9355,37969,925,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0538,train,10055,INT7997,64089,584,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0539,train,10135,INT1375,93828,1784,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0540,train,195,INT2145,45944,899,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Strict_Bias,False,False,Extend_Internship
+CAND_0541,train,233,INT3044,63499,1826,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0542,train,199,INT6205,13093,199,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0543,train,198,INT8744,85718,478,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0544,train,196,INT1655,11065,261,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Strict_Bias,False,False,Extend_Internship
+CAND_0545,train,193,INT7424,272,548,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0546,train,192,INT0363,87680,521,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0547,train,191,INT9697,4294,513,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0548,train,187,INT0891,53679,1179,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0549,train,186,INT0699,83333,455,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0550,train,184,INT0773,73917,274,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0551,train,183,INT6961,11316,580,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Strict_Bias,False,False,Extend_Internship
+CAND_0552,train,182,INT7712,49322,215,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0553,train,181,INT6438,10143,622,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0554,train,179,INT7325,33998,1960,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0555,train,177,INT1789,9183,1188,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Strict_Bias,False,False,Extend_Internship
+CAND_0556,train,235,INT1266,14349,1611,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0557,train,201,INT3394,84457,199,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0558,train,203,INT3402,36721,1747,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Strict_Bias,False,False,Extend_Internship
+CAND_0559,train,189,INT6566,14486,691,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0560,train,231,INT5133,84453,1243,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0561,train,204,INT3717,45417,1760,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0562,train,230,INT8008,61653,1419,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0563,train,229,INT7180,595,446,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0564,train,224,INT4404,18300,1277,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0565,train,223,INT8084,15668,214,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0566,train,225,INT4171,94855,274,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0567,train,213,INT9531,82653,776,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0568,train,221,INT0697,57947,1760,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0569,train,220,INT4368,52789,1082,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0570,train,216,INT2001,60007,783,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0571,train,215,INT3798,77152,513,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0572,train,214,INT3856,56014,699,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0573,train,222,INT6143,81194,1256,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0574,train,212,INT9622,89551,1696,"Category 3: 'Solid Performer' (High performance, Low potential)",2,0,False,Consistent,False,False,Extend_Internship
+CAND_0575,train,400,INT1704,61921,394,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0576,train,502,INT0199,71252,76,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0577,train,558,INT4967,5866,485,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0578,train,551,INT4231,6824,106,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0579,train,10014,INT9348,46319,1184,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0580,train,532,INT5114,54632,1114,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0581,train,373,INT6567,7295,145,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0582,train,335,INT9816,42496,78,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0583,train,334,INT5927,12190,1215,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0584,train,333,INT8747,6734,1943,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0585,train,332,INT6890,32002,1298,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0586,train,329,INT2722,69409,1438,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0587,train,324,INT9317,74948,277,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0588,train,322,INT5554,91155,1733,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0589,train,10015,INT9552,85399,845,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0590,train,319,INT1994,8880,799,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0591,train,336,INT2675,49523,632,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0592,train,10016,INT9894,21489,448,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0593,train,10061,INT6317,78827,1043,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0594,train,536,INT2025,96651,307,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0595,train,523,INT4040,88312,154,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0596,train,510,INT9563,20054,1394,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0597,train,318,INT2381,16611,485,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0598,train,499,INT2809,64340,143,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0599,train,10221,INT2275,18874,1746,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0600,train,10183,INT0268,60065,198,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0601,train,10182,INT9734,92109,24,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0602,train,10181,INT9611,58680,1801,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0603,train,10157,INT4984,16492,403,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0604,train,10141,INT5131,69525,1319,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0605,train,10139,INT4018,65620,392,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0606,train,10138,INT8100,75740,228,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0607,train,10130,INT3498,35738,1318,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0608,train,10100,INT4628,12863,647,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0609,train,10099,INT0852,51594,981,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0610,train,10098,INT6348,74903,421,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0611,train,10097,INT1673,55924,1601,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0612,train,10089,INT8135,13319,1775,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0613,train,317,INT1545,25870,531,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0614,train,323,INT4068,53897,1997,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0615,train,315,INT1829,28573,1114,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0616,train,284,INT4191,13051,58,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0617,train,283,INT2832,75255,1783,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0618,train,281,INT6381,90107,1938,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0619,train,280,INT7279,1257,1764,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,True,False,End_No_Offer
+CAND_0620,train,278,INT5086,16204,479,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0621,train,277,INT4201,34582,662,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0622,train,275,INT2826,47516,582,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0623,train,274,INT9660,50749,1349,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0624,train,273,INT0923,67798,24,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Leniency_Bias,False,False,End_No_Offer
+CAND_0625,train,286,INT4045,71645,2025,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0626,train,267,INT8939,12586,1286,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0627,train,266,INT4001,1774,1298,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0628,train,265,INT9884,89565,321,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0629,train,263,INT4653,28453,1774,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0630,train,208,INT0242,13189,2012,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0631,train,135,INT9786,21810,1132,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0632,train,73,INT3152,32962,12,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0633,train,316,INT8464,61576,1101,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0634,train,268,INT5350,48109,656,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0635,train,271,INT7498,82702,1243,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0636,train,313,INT9904,58588,1824,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0637,train,310,INT0042,76797,1772,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0638,train,309,INT8612,81920,1747,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0639,train,308,INT0293,58668,1987,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0640,train,307,INT2893,34788,836,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0641,train,305,INT2388,65613,1815,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0642,train,304,INT3151,78492,76,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0643,train,303,INT0303,16564,682,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0644,train,302,INT1271,53769,878,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0645,train,306,INT7492,7105,1782,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0646,train,301,INT8105,9408,143,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0647,train,290,INT7123,82363,464,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0648,train,292,INT5209,47804,269,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0649,train,293,INT8864,2971,661,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0650,train,294,INT5594,91416,258,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,True,Consistent,False,False,End_No_Offer
+CAND_0651,train,291,INT1687,66673,321,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0652,train,296,INT4954,66556,496,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0653,train,297,INT7480,24964,1200,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Consistent,False,False,End_No_Offer
+CAND_0654,train,295,INT7229,95366,1383,"Category 4: 'Inconsistent Player' (Low performance, Moderate potential)",0,1,False,Leniency_Bias,False,False,End_No_Offer
+CAND_0655,train,10019,INT1720,42749,802,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0656,train,10020,INT8644,52167,1618,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0657,train,10007,INT7883,31711,58,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0658,train,631,INT0309,27418,343,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Leniency_Bias,False,False,Extend_Internship
+CAND_0659,train,610,INT0744,35609,996,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,True,False,Extend_Internship
+CAND_0660,train,591,INT2941,82620,120,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0661,train,491,INT5696,5491,298,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,End_No_Offer
+CAND_0662,train,404,INT5942,14111,378,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0663,train,413,INT2795,80736,808,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0664,train,412,INT3597,16020,162,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0665,train,411,INT9879,94302,183,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0666,train,410,INT4423,85352,23,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0667,train,408,INT6889,39385,635,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0668,train,407,INT7965,51137,960,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Leniency_Bias,False,False,Extend_Internship
+CAND_0669,train,406,INT1844,74358,1216,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0670,train,405,INT2775,16916,1317,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Leniency_Bias,False,False,Extend_Internship
+CAND_0671,train,403,INT3448,75322,844,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Leniency_Bias,False,False,Extend_Internship
+CAND_0672,train,10021,INT5782,35526,47,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0673,train,418,INT9454,96729,656,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Leniency_Bias,False,False,Extend_Internship
+CAND_0674,train,10022,INT3143,70698,1243,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0675,train,10228,INT8386,85743,1234,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0676,train,10037,INT9390,18480,1940,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0677,train,402,INT4951,97849,665,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,End_No_Offer
+CAND_0678,train,515,INT6591,38880,1986,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0679,train,496,INT8691,81372,1260,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Leniency_Bias,False,False,Extend_Internship
+CAND_0680,train,10222,INT4604,39324,1552,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0681,train,10217,INT9639,26547,85,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0682,train,10186,INT0226,43313,1627,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0683,train,10184,INT3091,59244,392,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0684,train,10154,INT9223,46082,476,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0685,train,10151,INT3263,73764,1790,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Leniency_Bias,False,False,Extend_Internship
+CAND_0686,train,10147,INT3140,19524,842,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0687,train,10146,INT6936,6397,867,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0688,train,10145,INT5483,50160,1321,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0689,train,10144,INT2303,88103,1756,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0690,train,10104,INT7170,78928,1387,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0691,train,10102,INT3713,69033,647,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0692,train,10090,INT2211,5069,1167,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0693,train,10066,INT0298,52611,817,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0694,train,10065,INT7277,34527,1628,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0695,train,10058,INT1825,6922,95,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Leniency_Bias,False,False,Extend_Internship
+CAND_0696,train,10050,INT4460,22930,722,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0697,train,10023,INT0648,18589,1445,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Leniency_Bias,False,False,Extend_Internship
+CAND_0698,train,401,INT8111,43047,138,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0699,train,339,INT1336,29317,574,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0700,train,397,INT1581,33144,120,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0701,train,355,INT4658,92973,1582,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0702,train,354,INT7822,65810,331,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0703,train,353,INT4497,11959,1355,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Leniency_Bias,False,False,Extend_Internship
+CAND_0704,train,352,INT5268,63632,241,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,End_No_Offer
+CAND_0705,train,350,INT2256,86542,1137,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0706,train,348,INT2442,26604,216,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0707,train,347,INT3467,8121,1827,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0708,train,343,INT0583,10648,477,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0709,train,342,INT1485,48587,134,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0710,train,399,INT9177,37728,1270,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Leniency_Bias,False,False,Extend_Internship
+CAND_0711,train,338,INT6878,62903,303,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0712,train,207,INT2738,120,1319,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,End_No_Offer
+CAND_0713,train,131,INT7548,66886,1321,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0714,train,124,INT8785,61157,364,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0715,train,107,INT5244,22313,1069,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0716,train,106,INT9780,38505,1076,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Leniency_Bias,False,False,Extend_Internship
+CAND_0717,train,340,INT2942,8721,1480,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0718,train,359,INT8543,51521,981,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0719,train,143,INT4832,93379,728,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Leniency_Bias,False,False,Extend_Internship
+CAND_0720,train,362,INT2710,31873,1201,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0721,train,360,INT8760,25764,692,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0722,train,396,INT3843,77184,704,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0723,train,395,INT9084,54509,391,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0724,train,394,INT2022,51296,246,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0725,train,392,INT4341,74864,1053,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0726,train,386,INT0038,94181,144,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0727,train,385,INT8510,28445,465,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0728,train,384,INT6300,40002,1604,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0729,train,382,INT3625,29906,1924,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0730,train,379,INT4970,65147,456,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0731,train,377,INT7133,93827,1303,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0732,train,378,INT7845,29279,1770,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0733,train,365,INT9314,13792,1251,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0734,train,366,INT8790,39810,804,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0735,train,363,INT8652,54741,124,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0736,train,368,INT2258,34665,1105,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0737,train,367,INT9911,8842,1264,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Leniency_Bias,False,False,Extend_Internship
+CAND_0738,train,370,INT3914,84516,478,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0739,train,372,INT9550,18569,620,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,End_No_Offer
+CAND_0740,train,374,INT2118,30626,1768,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0741,train,376,INT3037,85068,1263,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,True,Consistent,False,False,Extend_Internship
+CAND_0742,train,369,INT6776,47054,1780,"Category 5: 'Core Player' (Moderate performance, Moderate potential)",1,1,False,Consistent,False,False,Extend_Internship
+CAND_0743,train,10028,INT5869,22489,1180,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0744,train,10026,INT2713,30402,1786,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Strict_Bias,False,False,Convert_Fulltime
+CAND_0745,train,10025,INT8618,72274,53,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0746,train,10024,INT6549,49047,1931,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0747,train,663,INT4027,49611,1428,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Strict_Bias,False,False,Convert_Fulltime
+CAND_0748,train,486,INT4674,85490,1724,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0749,train,485,INT6726,90731,1423,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0750,train,482,INT6220,71627,500,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0751,train,476,INT3890,27227,198,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Strict_Bias,False,False,Extend_Internship
+CAND_0752,train,480,INT9739,61581,601,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Strict_Bias,False,False,Convert_Fulltime
+CAND_0753,train,478,INT0301,89001,1235,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Extend_Internship
+CAND_0754,train,475,INT8070,47429,1344,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0755,train,481,INT8780,73425,1248,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0756,train,10069,INT4254,53435,1821,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0757,train,10190,INT8289,35325,1369,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0758,train,10107,INT7775,45182,1674,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,True,False,Convert_Fulltime
+CAND_0759,train,20019,INT9250,20119,743,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,True,False,Convert_Fulltime
+CAND_0760,train,20222,INT9545,94056,361,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,End_No_Offer
+CAND_0761,train,20012,INT7401,74215,1307,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Strict_Bias,False,False,Convert_Fulltime
+CAND_0762,train,10224,INT2367,55906,997,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0763,train,10191,INT2654,26540,2038,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0764,train,10106,INT9986,66366,1801,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0765,train,10189,INT8793,51411,1513,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0766,train,10185,INT5031,51322,124,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0767,train,10152,INT2725,28619,1829,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0768,train,10150,INT0825,45197,1099,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0769,train,10149,INT2307,88523,1303,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0770,train,10148,INT6367,30728,816,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0771,train,10134,INT6866,69547,233,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0772,train,10109,INT8123,36470,1745,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0773,train,10187,INT1058,28655,2,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0774,train,471,INT3163,50459,1379,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0775,train,484,INT7065,68579,192,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Extend_Internship
+CAND_0776,train,438,INT4114,32482,1228,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0777,train,434,INT3949,71384,1298,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0778,train,433,INT5254,3513,804,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0779,train,431,INT5732,40170,547,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0780,train,430,INT0805,99879,1180,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0781,train,428,INT4119,32996,1948,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0782,train,426,INT6748,39062,70,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Strict_Bias,False,False,Convert_Fulltime
+CAND_0783,train,439,INT4376,69721,1435,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0784,train,424,INT8876,60651,862,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0785,train,421,INT7323,24674,118,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0786,train,415,INT9719,97250,226,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0787,train,414,INT3541,32223,1428,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0788,train,237,INT9054,8824,447,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0789,train,423,INT6121,32938,1850,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0790,train,427,INT0589,20820,1156,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0791,train,445,INT3150,8501,861,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0792,train,441,INT8410,12142,990,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0793,train,466,INT7169,23988,1185,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Extend_Internship
+CAND_0794,train,465,INT9031,56993,28,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Extend_Internship
+CAND_0795,train,463,INT7800,4301,2018,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0796,train,462,INT2883,82281,1259,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0797,train,461,INT9289,55955,8,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0798,train,458,INT3950,40333,1783,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0799,train,457,INT9378,66216,934,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Strict_Bias,False,False,Convert_Fulltime
+CAND_0800,train,456,INT4415,66604,72,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Strict_Bias,False,False,Convert_Fulltime
+CAND_0801,train,467,INT5032,10334,1166,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0802,train,469,INT4419,65599,101,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0803,train,452,INT9813,26516,1307,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0804,train,450,INT9706,55997,1407,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0805,train,449,INT9335,46634,1308,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,True,Consistent,False,False,Convert_Fulltime
+CAND_0806,train,448,INT3688,76194,1138,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Extend_Internship
+CAND_0807,train,447,INT2431,73872,1422,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0808,train,446,INT7206,14783,1216,"Category 6: 'High Performer' (High performance, Moderate potential)",2,1,False,Consistent,False,False,Convert_Fulltime
+CAND_0809,train,10029,INT0541,69698,1830,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,False,False,Extend_Internship
+CAND_0810,train,10031,INT0870,81111,960,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,False,False,Extend_Internship
+CAND_0811,train,10032,INT3554,87540,405,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Consistent,False,False,End_No_Offer
+CAND_0812,train,10033,INT1221,66348,549,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,False,False,Extend_Internship
+CAND_0813,train,10070,INT8169,71825,1982,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,False,False,Extend_Internship
+CAND_0814,train,10071,INT5608,36086,1260,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Consistent,False,False,Extend_Internship
+CAND_0815,train,10073,INT1672,99952,626,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,False,False,Extend_Internship
+CAND_0816,train,559,INT3650,66104,522,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Consistent,False,False,Extend_Internship
+CAND_0817,train,10111,INT1764,72925,1594,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,False,False,Extend_Internship
+CAND_0818,train,10153,INT6281,55104,1382,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Consistent,False,False,Extend_Internship
+CAND_0819,train,10156,INT1934,31051,352,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,False,False,Extend_Internship
+CAND_0820,train,10192,INT6548,22756,902,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,False,False,Extend_Internship
+CAND_0821,train,10193,INT3730,27370,1594,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,True,False,Extend_Internship
+CAND_0822,train,10074,INT4349,46041,1583,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,False,False,Extend_Internship
+CAND_0823,train,10113,INT5877,50833,247,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,False,False,Extend_Internship
+CAND_0824,train,557,INT7177,61669,701,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,True,False,Extend_Internship
+CAND_0825,train,553,INT4909,36087,1394,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,True,False,Extend_Internship
+CAND_0826,train,554,INT9194,70078,97,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,False,False,Extend_Internship
+CAND_0827,train,534,INT8575,3138,1987,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,End_No_Offer
+CAND_0828,train,537,INT1700,26622,1602,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0829,train,538,INT2201,6564,221,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Consistent,False,False,End_No_Offer
+CAND_0830,train,540,INT5650,97784,1140,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Consistent,False,False,Extend_Internship
+CAND_0831,train,541,INT5042,36499,248,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Consistent,False,False,Extend_Internship
+CAND_0832,train,539,INT2989,62925,407,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0833,train,543,INT3941,48447,194,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0834,train,544,INT6538,31296,1850,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,True,Late_Bloomer,False,False,Extend_Internship
+CAND_0835,train,545,INT1051,14422,376,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Consistent,False,False,Extend_Internship
+CAND_0836,train,547,INT9330,42168,74,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Consistent,False,False,Extend_Internship
+CAND_0837,train,548,INT2773,81439,171,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Consistent,True,False,Extend_Internship
+CAND_0838,train,549,INT1125,33609,1516,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Late_Bloomer,False,False,Extend_Internship
+CAND_0839,train,552,INT3617,48262,1364,"Category 7: 'Potential Gem' (Low performance, High potential)",0,2,False,Consistent,False,False,Extend_Internship
+CAND_0840,train,624,INT5803,75266,460,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Leniency_Bias,False,False,Convert_Fulltime
+CAND_0841,train,629,INT1659,79763,1804,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0842,train,628,INT2007,54043,1048,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0843,train,627,INT3977,76528,1586,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Extend_Internship
+CAND_0844,train,626,INT4804,23914,1982,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0845,train,625,INT3866,51304,714,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Extend_Internship
+CAND_0846,train,623,INT0908,22358,1349,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0847,train,615,INT3336,56868,662,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0848,train,621,INT4640,14215,1257,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Leniency_Bias,False,False,Convert_Fulltime
+CAND_0849,train,620,INT2967,84465,1948,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Leniency_Bias,False,False,Convert_Fulltime
+CAND_0850,train,619,INT7244,27552,150,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0851,train,618,INT3731,90902,65,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0852,train,617,INT5875,51550,722,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Leniency_Bias,False,False,Convert_Fulltime
+CAND_0853,train,616,INT5665,879,621,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0854,train,632,INT8954,65401,1364,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0855,train,613,INT2556,3682,303,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0856,train,622,INT3996,61462,2032,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0857,train,10034,INT4549,76958,1394,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Late_Bloomer,False,False,Convert_Fulltime
+CAND_0858,train,10064,INT8882,32831,74,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0859,train,611,INT5870,40708,769,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0860,train,10225,INT8815,5048,1986,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0861,train,10200,INT0197,49872,460,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0862,train,10199,INT3983,26489,347,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0863,train,10198,INT1128,94340,666,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0864,train,10195,INT8818,80797,2057,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0865,train,10161,INT6880,53483,1361,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0866,train,10036,INT3984,1494,18,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0867,train,10227,INT2549,69267,1409,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0868,train,10158,INT3580,39354,532,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Leniency_Bias,False,False,Convert_Fulltime
+CAND_0869,train,10119,INT9634,91797,1849,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Leniency_Bias,False,False,Convert_Fulltime
+CAND_0870,train,10117,INT5050,40344,359,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,True,False,Convert_Fulltime
+CAND_0871,train,10077,INT3948,65425,1340,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0872,train,10076,INT1478,94049,248,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Leniency_Bias,False,False,Extend_Internship
+CAND_0873,train,10075,INT3090,87943,1969,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Leniency_Bias,False,False,Convert_Fulltime
+CAND_0874,train,609,INT7458,79357,1556,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Extend_Internship
+CAND_0875,train,579,INT4611,793,1534,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Leniency_Bias,False,False,Convert_Fulltime
+CAND_0876,train,577,INT6352,89757,1291,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0877,train,574,INT6703,5274,534,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0878,train,573,INT5724,17179,1948,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Late_Bloomer,False,False,Convert_Fulltime
+CAND_0879,train,569,INT0339,693,682,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0880,train,568,INT6623,69561,1164,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0881,train,563,INT2661,48662,2007,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Late_Bloomer,False,False,Convert_Fulltime
+CAND_0882,train,555,INT2027,82289,874,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Leniency_Bias,False,False,Convert_Fulltime
+CAND_0883,train,522,INT7761,31189,1569,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Leniency_Bias,False,False,Convert_Fulltime
+CAND_0884,train,514,INT6613,56377,901,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0885,train,608,INT3397,58882,1474,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Late_Bloomer,False,False,Extend_Internship
+CAND_0886,train,580,INT9143,40411,1246,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Leniency_Bias,False,False,Convert_Fulltime
+CAND_0887,train,583,INT8265,94619,784,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0888,train,565,INT1691,41909,423,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0889,train,585,INT2653,73749,1268,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Late_Bloomer,False,False,Convert_Fulltime
+CAND_0890,train,584,INT1190,94193,1126,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0891,train,604,INT7929,50283,81,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0892,train,602,INT1454,72782,393,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0893,train,601,INT1444,38491,1698,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0894,train,598,INT6545,7053,7,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0895,train,597,INT7972,43233,1674,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0896,train,600,INT5186,33960,895,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0897,train,595,INT4779,72893,762,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0898,train,594,INT9672,40664,1651,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0899,train,593,INT3473,18813,46,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0900,train,592,INT3187,39550,1668,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0901,train,590,INT3495,22621,1039,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0902,train,596,INT8661,11816,22,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0903,train,587,INT7609,43497,1624,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Extend_Internship
+CAND_0904,train,589,INT5076,14092,1651,"Category 8: 'High Potential' (Moderate performance, High potential)",1,2,False,Consistent,False,False,Extend_Internship
+CAND_0905,train,10038,INT2898,13000,1503,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Extend_Internship
+CAND_0906,train,702,INT1178,64058,942,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0907,train,703,INT5018,65522,1655,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0908,train,704,INT9881,57660,253,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0909,train,707,INT9574,54227,1606,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0910,train,706,INT5272,13513,103,"Category 9: 'Star' (High performance, High potential)",2,2,False,Strict_Bias,False,False,Extend_Internship
+CAND_0911,train,708,INT3634,68420,113,"Category 9: 'Star' (High performance, High potential)",2,2,False,Strict_Bias,False,False,Convert_Fulltime
+CAND_0912,train,705,INT0435,42764,714,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0913,train,700,INT7010,47704,473,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0914,train,698,INT4852,34697,58,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0915,train,697,INT9293,53169,875,"Category 9: 'Star' (High performance, High potential)",2,2,False,Strict_Bias,False,False,Convert_Fulltime
+CAND_0916,train,695,INT7298,53325,68,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0917,train,694,INT6478,21896,63,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0918,train,693,INT1796,4702,73,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0919,train,691,INT3830,38843,281,"Category 9: 'Star' (High performance, High potential)",2,2,False,Strict_Bias,False,False,Convert_Fulltime
+CAND_0920,train,690,INT5999,85858,32,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0921,train,689,INT1039,10725,647,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0922,train,699,INT6523,98396,1423,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0923,train,10040,INT9587,49364,1945,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Extend_Internship
+CAND_0924,train,10165,INT4793,20770,1790,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0925,train,10043,INT0955,62153,1798,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0926,train,10226,INT7939,81927,1069,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0927,train,10205,INT0639,42930,1055,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0928,train,10203,INT2714,63886,966,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0929,train,10201,INT0165,50494,281,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Extend_Internship
+CAND_0930,train,10188,INT4336,2450,1602,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0931,train,10176,INT8312,62488,1577,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0932,train,688,INT3894,27215,534,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Extend_Internship
+CAND_0933,train,10164,INT3334,35269,1140,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0934,train,10163,INT7365,11060,1798,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0935,train,10162,INT0444,4245,1548,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,True,False,Convert_Fulltime
+CAND_0936,train,10124,INT1999,30134,586,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0937,train,10123,INT4421,65793,1813,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0938,train,10120,INT2310,8566,836,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0939,train,10105,INT5175,2833,441,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0940,train,10082,INT6916,62814,819,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0941,train,10081,INT3078,78284,1409,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0942,train,10080,INT0340,52263,1446,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0943,train,10079,INT4375,29563,996,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0944,train,10067,INT5118,18048,1346,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Extend_Internship
+CAND_0945,train,10042,INT6114,96735,659,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0946,train,687,INT9292,27865,758,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0947,train,665,INT6657,64992,1834,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0948,train,685,INT1157,74438,1933,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0949,train,650,INT4986,6164,1102,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0950,train,649,INT0669,18715,1173,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0951,train,648,INT4780,8103,1207,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0952,train,647,INT1804,87763,1681,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0953,train,645,INT8970,10233,1803,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0954,train,644,INT2566,13177,1727,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0955,train,643,INT1536,36954,194,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0956,train,642,INT3626,50183,1931,"Category 9: 'Star' (High performance, High potential)",2,2,False,Strict_Bias,False,False,Convert_Fulltime
+CAND_0957,train,641,INT4014,93121,515,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0958,train,652,INT1327,24221,1947,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0959,train,640,INT6161,16703,1303,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0960,train,637,INT9932,72023,150,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0961,train,605,INT2451,76190,692,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Extend_Internship
+CAND_0962,train,528,INT7110,93221,1109,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0963,train,470,INT6654,81787,1833,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0964,train,455,INT4616,48023,2040,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0965,train,444,INT8198,16308,206,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,True,False,Convert_Fulltime
+CAND_0966,train,437,INT6764,77982,1383,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0967,train,20022,INT1584,65104,101,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0968,train,639,INT1227,51207,101,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Extend_Internship
+CAND_0969,train,654,INT6093,20888,1786,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0970,train,683,INT5142,66922,1924,"Category 9: 'Star' (High performance, High potential)",2,2,True,Consistent,False,False,Convert_Fulltime
+CAND_0971,train,682,INT5051,28119,1251,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0972,train,681,INT2061,36702,1053,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Extend_Internship
+CAND_0973,train,679,INT1397,9463,1226,"Category 9: 'Star' (High performance, High potential)",2,2,True,Strict_Bias,False,False,Convert_Fulltime
+CAND_0974,train,678,INT1842,27421,1687,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0975,train,677,INT1589,84700,1941,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0976,train,676,INT6197,44185,650,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0977,train,675,INT4593,63410,1735,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0978,train,674,INT2663,34277,1053,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0979,train,673,INT4872,35160,815,"Category 9: 'Star' (High performance, High potential)",2,2,False,Strict_Bias,False,False,Convert_Fulltime
+CAND_0980,train,672,INT5505,17867,825,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0981,train,670,INT6847,72710,727,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0982,train,668,INT0118,23204,56,"Category 9: 'Star' (High performance, High potential)",2,2,True,Strict_Bias,False,False,Extend_Internship
+CAND_0983,train,667,INT2065,78200,277,"Category 9: 'Star' (High performance, High potential)",2,2,False,Strict_Bias,False,False,Convert_Fulltime
+CAND_0984,train,666,INT0547,83145,1557,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0985,train,664,INT1095,67812,1707,"Category 9: 'Star' (High performance, High potential)",2,2,False,Strict_Bias,True,False,Convert_Fulltime
+CAND_0986,train,662,INT3612,9471,1114,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0987,train,661,INT0818,43056,1708,"Category 9: 'Star' (High performance, High potential)",2,2,False,Strict_Bias,False,False,Extend_Internship
+CAND_0988,train,660,INT6867,11303,94,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0989,train,659,INT6962,76706,1212,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0990,train,657,INT2448,23875,722,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime
+CAND_0991,train,686,INT1765,64735,193,"Category 9: 'Star' (High performance, High potential)",2,2,False,Consistent,False,False,Convert_Fulltime

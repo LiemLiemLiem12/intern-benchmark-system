@@ -1,0 +1,34 @@
+# Colab GPU run. Paths are relative to the project root (the parent of `configs/`).
+paths:
+  processed_dir: datasets/processed
+  runs_dir: runs
+
+seed: 42
+
+bootstrap:
+  resamples: 1000
+
+models:
+  m3:
+    adapter: m3_deberta_gmu
+    params:
+      text_model_name: microsoft/deberta-v3-base
+      max_length: 256
+      batch_size: 16
+      epochs: 10
+      patience: 4
+      text_lr: 2.0e-5
+      head_lr: 3.0e-4
+      weight_decay: 0.01
+      warmup_ratio: 0.1
+      max_grad_norm: 1.0
+      ft_d_token: 64
+      ft_n_heads: 4
+      ft_n_layers: 2
+      ft_ff_mult: 2
+      d_fusion: 128
+      dropout: 0.2
+      freeze_layers: 0
+      amp: "off"
+      seed: 42
+      device: auto

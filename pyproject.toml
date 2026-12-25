@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "benchmark-candidate"
+version = "0.1.0"
+description = "Benchmark of multimodal (tabular + text) models for end-of-internship candidate evaluation"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6"]
+
+[project.optional-dependencies]
+# Extras are installed per model family so that M1 never pulls in torch.
+classic = ["scikit-learn>=1.3", "numpy", "scipy", "joblib"]
+bert = ["scikit-learn>=1.3", "numpy", "joblib", "torch", "transformers", "catboost"]
+deep = ["numpy", "torch", "transformers", "sentencepiece", "protobuf", "scikit-learn>=1.3"]
+llm = ["torch", "transformers", "peft", "bitsandbytes", "accelerate", "trl", "datasets"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+bc = "benchmark_candidate.adapters.driving.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["benchmark_candidate*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
