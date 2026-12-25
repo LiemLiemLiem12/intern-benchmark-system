@@ -238,6 +238,19 @@
 - **Dependencies & artifacts:** Added `sentencepiece` and `protobuf>=7.36.1` to the `deep` extra in `pyproject.toml` (matching `sentencepiece`'s generated proto version on Colab). Saves `model.pt` (`state_dict`) and `metadata.json` (including serialized `_TabularPreprocessor`).
 - **Baseline result & overfitting diagnosis:** Baseline `m3` (`freeze_layers=0`, `epochs=10`, no label smoothing) achieved `val` Macro-F1 `0.837` → `test` Macro-F1 `0.745` (`mean_max_p=0.945`, `62.9%` test predictions `> 0.99`), showing severe overfitting and text modality dominance (`CAND_0085` and `CAND_0091` predicted `Convert_Fulltime` despite low KPI/rating).
 - **Ablation (`m3_tuned`):** Added backward-compatible adapter options (`label_smoothing`, `aux_tab_loss_weight`, `text_modality_dropout`; all default to `0.0`). Configured `m3_tuned` in `configs/colab.yaml` with `freeze_layers=9`, `text_lr=1e-5`, `head_lr=1.5e-4`, `ft_d_token=32`, `ft_n_layers=1`, `d_fusion=64`, `dropout=0.35`, `weight_decay=0.05`, `label_smoothing=0.08`, `aux_tab_loss_weight=0.4`, `text_modality_dropout=0.2`, `epochs=15`, `patience=5`, `seed=42`. Parameterized `notebooks/train_m3_colab.ipynb` with `MODEL_NAME = "m3_tuned"`.
+- **Ablation result & report:** `m3_tuned` reduced the `val → test` gap (`9.2 → 3.0` pts), cured overconfidence (`62.9% → 0.0%` predictions `> 0.99`), raised `Discrepant` (`0.622 → 0.708`), and achieved the highest `Leniency_Bias` (`0.719` vs `m2` `0.663`, `m1` `0.581`), though overall test Macro-F1 dipped (`0.745 → 0.725`). Finalized findings in `documents/m3_report.md`.
+
+---
+
+## 10. M4 Colab Execution & Hyperparameter Configuration (`m4_tabllm_lora`)
+
+**Status:** Approved & implemented on **2026-12-26** (written in English).
+
+- **Execution environment:** Google Colab GPU (T4+) using `configs/colab.yaml` and `notebooks/train_m4_colab.ipynb`, integrated back locally via `precomputed` (`runs/predictions/m4_val.csv`, `runs/predictions/m4_test.csv`).
+- **Base model:** Open-weight `Qwen/Qwen2.5-3B-Instruct` (no HF gated access token required), loaded in 4-bit NF4 (`use_4bit=true`, `bnb_4bit_compute_dtype=float16`, `device_map={"": 0}`) with gradient checkpointing.
+- **Method (TabLLM verbalizer-logit classification):** Serializes all 14 tabular features + `mentor_review_text` inside the adapter (no hardcoded decision rules, zero leakage). Extracts single-token logits for `(" A", " B", " C")` (fallback `("A", "B", "C")`) at the final prompt position and optimizes class-weighted `CrossEntropyLoss(label_smoothing=0.05)` without `GradScaler`.
+- **LoRA & optimization:** `r=16`, `lora_alpha=32`, `lora_dropout=0.1` on attention and MLP projections (`q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`), `max_length=512`, `batch_size=4`, `grad_accum_steps=4` (effective batch 16), `lr=1.5e-4`, `weight_decay=0.01`, `warmup_ratio=0.1`, `max_grad_norm=1.0`, `epochs=6`, `patience=2` on `val` Macro-F1, `seed=42`.
+- **Artifacts:** Saves compact PEFT adapter directory (`runs/artifacts/m4/adapter/`) and `metadata.json`.
 
 ---
 
@@ -255,3 +268,4 @@
 - **2026-12-25 20:35:** Pinned `protobuf>=7.36.1` in `pyproject.toml` `deep` extra to resolve `sentencepiece` gencode/runtime mismatch on Colab (`6.33.6`), and hardened `notebooks/train_m3_colab.ipynb` to use `subprocess.run(..., check=True)` (with `--upgrade`) and fail explicitly if `m3_val.csv` or `m3_test.csv` is missing during export.
 - **2026-12-25 20:41:** Fixed M3 epoch-1 non-finite loss on Colab (caused by `microsoft/deberta-v3-base` loading as `torch.float16` master weights) by casting `text_encoder.float()` after loading, setting `AdamW(..., eps=1e-6)`, and adding diagnostic fields (`epoch`, `batch`, `amp`, `text_dtype`, `logits_finite`) to the non-finite loss error message.
 - **2026-12-26 01:38:** Added backward-compatible anti-overfitting and anti-dominance options (`label_smoothing`, `aux_tab_loss_weight`, `text_modality_dropout`) to `M3DebertaGmuModel`, configured `m3_tuned` ablation in `configs/colab.yaml`, added commented `m3_tuned` `precomputed` slot in `configs/benchmark.yaml`, and parameterized `notebooks/train_m3_colab.ipynb` with `MODEL_NAME = "m3_tuned"`. See Section 9.
+- **2026-12-26 02:11:** Documented final `m3` / `m3_tuned` benchmark findings in `documents/m3_report.md` and implemented M4 (`m4_tabllm_lora`) adapter (`Qwen/Qwen2.5-3B-Instruct`, 4-bit QLoRA, TabLLM table-to-text serialization + verbalizer logits over A/B/C), registered in `model_registry.py`, configured in `configs/colab.yaml`, and added `notebooks/train_m4_colab.ipynb`. See Section 10.

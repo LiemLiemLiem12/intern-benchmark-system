@@ -31,6 +31,12 @@ def _m3_deberta_gmu(name: str, config: Mapping[str, Any], root: Path) -> Scoring
     return M3DebertaGmuModel(name=name, **config.get("params", {}))
 
 
+def _m4_tabllm_lora(name: str, config: Mapping[str, Any], root: Path) -> ScoringModel:
+    from benchmark_candidate.adapters.driven.models.m4_tabllm_lora import M4TabLlmLoraModel
+
+    return M4TabLlmLoraModel(name=name, **config.get("params", {}))
+
+
 def _precomputed(name: str, config: Mapping[str, Any], root: Path) -> ScoringModel:
     from benchmark_candidate.adapters.driven.models.precomputed_predictions import PrecomputedPredictionsModel
 
@@ -43,6 +49,6 @@ MODEL_FACTORIES: Mapping[str, ModelFactory] = {
     "m1_tfidf_svm": _m1_tfidf_svm,
     "m2_bert_catboost": _m2_bert_catboost,
     "m3_deberta_gmu": _m3_deberta_gmu,
+    "m4_tabllm_lora": _m4_tabllm_lora,
     "precomputed": _precomputed,
-    # "m4_tabllm_lora": ...,
 }

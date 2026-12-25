@@ -38,11 +38,10 @@ models:
     adapter: precomputed
     predictions: [runs/predictions/m3_val.csv, runs/predictions/m3_test.csv]
 
-  # Enable after running `m3_tuned` ablation on Colab and copying its CSVs:
-  #
-  # m3_tuned:
-  #   adapter: precomputed
-  #   predictions: [runs/predictions/m3_tuned_val.csv, runs/predictions/m3_tuned_test.csv]
+  # Ablation `m3_tuned` trained on Colab (configs/colab.yaml).
+  m3_tuned:
+    adapter: precomputed
+    predictions: [runs/predictions/m3_tuned_val.csv, runs/predictions/m3_tuned_test.csv]
 
   # M4 is trained on Colab (configs/colab.yaml) and exported to runs/predictions/.
   # After downloading those CSVs, enable it locally with the `precomputed` adapter:
