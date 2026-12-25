@@ -33,12 +33,19 @@ models:
       seed: 42
       device: auto
 
-  # M3-M4 are trained on Colab (configs/colab.yaml) and exported to runs/predictions/.
-  # After downloading those CSVs, enable them locally with the `precomputed` adapter:
+  # M3 was trained on Colab (configs/colab.yaml) and exported to runs/predictions/.
+  m3:
+    adapter: precomputed
+    predictions: [runs/predictions/m3_val.csv, runs/predictions/m3_test.csv]
+
+  # Enable after running `m3_tuned` ablation on Colab and copying its CSVs:
   #
-  # m3:
+  # m3_tuned:
   #   adapter: precomputed
-  #   predictions: [runs/predictions/m3_val.csv, runs/predictions/m3_test.csv]
+  #   predictions: [runs/predictions/m3_tuned_val.csv, runs/predictions/m3_tuned_test.csv]
+
+  # M4 is trained on Colab (configs/colab.yaml) and exported to runs/predictions/.
+  # After downloading those CSVs, enable it locally with the `precomputed` adapter:
   #
   # m4:
   #   adapter: precomputed

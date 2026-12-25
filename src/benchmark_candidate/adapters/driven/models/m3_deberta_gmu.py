@@ -116,6 +116,8 @@ def _build_network(
     dropout: float,
     freeze_layers: int,
     pretrained_text: bool,
+    text_modality_dropout: float = 0.0,
+    use_aux_tab_head: bool = False,
 ):
     """Build the DeBERTa-v3 + FT-Transformer + GMU PyTorch module."""
     import torch
@@ -197,6 +199,7 @@ def _build_network(
                 nn.Dropout(dropout),
                 nn.Linear(d_fusion, N_CLASSES),
             )
+            self.tab_aux_head = nn.Linear(ft_d_token, N_CLASSES) if use_aux_tab_head else None
 
         def _freeze_text_bottom(self, num_layers: int) -> None:
             if hasattr(self.text_encoder, "embeddings"):
@@ -213,14 +216,20 @@ def _build_network(
             attention_mask: torch.Tensor,
             x_num: torch.Tensor,
             x_cat: torch.Tensor,
-        ) -> tuple[torch.Tensor, torch.Tensor]:
+            return_tab_logits: bool = False,
+        ):
             outputs = self.text_encoder(input_ids=input_ids, attention_mask=attention_mask)
             hidden = outputs.last_hidden_state
             mask = attention_mask.unsqueeze(-1).expand(hidden.size()).float()
             h_text = (hidden * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1e-9)
+            if self.training and text_modality_dropout > 0.0:
+                keep = (torch.rand(h_text.size(0), 1, device=h_text.device) >= text_modality_dropout).to(h_text.dtype)
+                h_text = h_text * keep
             h_tab = self.tabular_encoder(x_num, x_cat)
             fused, gate = self.gmu(h_text, h_tab)
             logits = self.classifier(fused)
+            if return_tab_logits and self.tab_aux_head is not None:
+                return logits, gate, self.tab_aux_head(h_tab)
             return logits, gate
 
     return _DebertaFtGmuNet()
@@ -249,6 +258,9 @@ class M3DebertaGmuModel:
         d_fusion: int = 128,
         dropout: float = 0.2,
         freeze_layers: int = 0,
+        label_smoothing: float = 0.0,
+        aux_tab_loss_weight: float = 0.0,
+        text_modality_dropout: float = 0.0,
         amp: str = "off",
         seed: int = 42,
         device: str = "auto",
@@ -257,6 +269,12 @@ class M3DebertaGmuModel:
             raise ValueError(f"Unsupported amp mode: {amp!r}. Expected 'off', 'fp16', or 'bf16'.")
         if ft_d_token % ft_n_heads != 0:
             raise ValueError(f"ft_d_token ({ft_d_token}) must be divisible by ft_n_heads ({ft_n_heads}).")
+        if not (0.0 <= label_smoothing < 1.0):
+            raise ValueError(f"label_smoothing ({label_smoothing}) must be in [0.0, 1.0).")
+        if aux_tab_loss_weight < 0.0:
+            raise ValueError(f"aux_tab_loss_weight ({aux_tab_loss_weight}) must be >= 0.0.")
+        if not (0.0 <= text_modality_dropout < 1.0):
+            raise ValueError(f"text_modality_dropout ({text_modality_dropout}) must be in [0.0, 1.0).")
         self.name = name
         self._text_model_name = str(text_model_name)
         self._max_length = int(max_length)
@@ -275,6 +293,9 @@ class M3DebertaGmuModel:
         self._d_fusion = int(d_fusion)
         self._dropout = float(dropout)
         self._freeze_layers = int(freeze_layers)
+        self._label_smoothing = float(label_smoothing)
+        self._aux_tab_loss_weight = float(aux_tab_loss_weight)
+        self._text_modality_dropout = float(text_modality_dropout)
         self._amp = str(amp)
         self._seed = int(seed)
         self._device_preference = str(device)
@@ -419,13 +440,18 @@ class M3DebertaGmuModel:
             dropout=self._dropout,
             freeze_layers=self._freeze_layers,
             pretrained_text=True,
+            text_modality_dropout=self._text_modality_dropout,
+            use_aux_tab_head=self._aux_tab_loss_weight > 0.0,
         ).to(device)
         self._net = net
 
         counts = [y_train.count(cls_idx) for cls_idx in range(N_CLASSES)]
         total = len(y_train)
         weights = [total / (N_CLASSES * max(c, 1)) for c in counts]
-        criterion = nn.CrossEntropyLoss(weight=torch.tensor(weights, dtype=torch.float32, device=device))
+        criterion = nn.CrossEntropyLoss(
+            weight=torch.tensor(weights, dtype=torch.float32, device=device),
+            label_smoothing=self._label_smoothing,
+        )
 
         optimizer = torch.optim.AdamW(self._optimizer_groups(net), eps=1e-6)
         total_steps = max(len(train_loader) * self._epochs, 1)
@@ -449,8 +475,16 @@ class M3DebertaGmuModel:
                 input_ids, attention_mask, x_num, x_cat, y = (t.to(device) for t in batch)
                 optimizer.zero_grad(set_to_none=True)
                 with self._amp_context(device):
-                    logits, _ = net(input_ids, attention_mask, x_num, x_cat)
-                    loss = criterion(logits.float(), y)
+                    if self._aux_tab_loss_weight > 0.0:
+                        logits, _, tab_logits = net(
+                            input_ids, attention_mask, x_num, x_cat, return_tab_logits=True
+                        )
+                        loss = criterion(logits.float(), y) + self._aux_tab_loss_weight * criterion(
+                            tab_logits.float(), y
+                        )
+                    else:
+                        logits, _ = net(input_ids, attention_mask, x_num, x_cat)
+                        loss = criterion(logits.float(), y)
                 if not torch.isfinite(loss):
                     text_dtype = next(net.text_encoder.parameters()).dtype
                     logits_finite = bool(torch.isfinite(logits).all().item())
@@ -507,6 +541,9 @@ class M3DebertaGmuModel:
                 "epochs_ran": len(history),
                 "val_mean_text_gate": round(best_gate, 4),
                 "freeze_layers": self._freeze_layers,
+                "label_smoothing": self._label_smoothing,
+                "aux_tab_loss_weight": self._aux_tab_loss_weight,
+                "text_modality_dropout": self._text_modality_dropout,
                 "amp": self._amp,
                 "device": device,
                 "history": history,
@@ -546,6 +583,9 @@ class M3DebertaGmuModel:
             "d_fusion": self._d_fusion,
             "dropout": self._dropout,
             "freeze_layers": self._freeze_layers,
+            "label_smoothing": self._label_smoothing,
+            "aux_tab_loss_weight": self._aux_tab_loss_weight,
+            "text_modality_dropout": self._text_modality_dropout,
             "amp": self._amp,
             "seed": self._seed,
             "device": self._device_preference,
@@ -575,6 +615,9 @@ class M3DebertaGmuModel:
         self._d_fusion = int(metadata["d_fusion"])
         self._dropout = float(metadata["dropout"])
         self._freeze_layers = int(metadata.get("freeze_layers", 0))
+        self._label_smoothing = float(metadata.get("label_smoothing", 0.0))
+        self._aux_tab_loss_weight = float(metadata.get("aux_tab_loss_weight", 0.0))
+        self._text_modality_dropout = float(metadata.get("text_modality_dropout", 0.0))
         self._amp = str(metadata.get("amp", "off"))
         self._seed = int(metadata.get("seed", 42))
         self._device_preference = str(metadata.get("device", "auto"))
@@ -594,6 +637,8 @@ class M3DebertaGmuModel:
             dropout=self._dropout,
             freeze_layers=self._freeze_layers,
             pretrained_text=False,
+            text_modality_dropout=self._text_modality_dropout,
+            use_aux_tab_head=self._aux_tab_loss_weight > 0.0,
         )
         state = torch.load(model_path, map_location=device, weights_only=True)
         net.load_state_dict(state, strict=True)

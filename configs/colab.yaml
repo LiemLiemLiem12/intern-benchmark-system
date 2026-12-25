@@ -32,3 +32,30 @@ models:
       amp: "off"
       seed: 42
       device: auto
+
+  m3_tuned:
+    adapter: m3_deberta_gmu
+    params:
+      text_model_name: microsoft/deberta-v3-base
+      max_length: 256
+      batch_size: 16
+      epochs: 15
+      patience: 5
+      text_lr: 1.0e-5
+      head_lr: 1.5e-4
+      weight_decay: 0.05
+      warmup_ratio: 0.1
+      max_grad_norm: 1.0
+      ft_d_token: 32
+      ft_n_heads: 4
+      ft_n_layers: 1
+      ft_ff_mult: 2
+      d_fusion: 64
+      dropout: 0.35
+      freeze_layers: 9
+      label_smoothing: 0.08
+      aux_tab_loss_weight: 0.4
+      text_modality_dropout: 0.2
+      amp: "off"
+      seed: 42
+      device: auto
