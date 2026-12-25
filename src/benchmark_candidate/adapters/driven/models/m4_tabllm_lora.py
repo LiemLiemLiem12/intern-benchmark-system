@@ -185,36 +185,78 @@ class M4TabLlmLoraModel:
         labels: Sequence[int] | None,
         shuffle: bool,
     ):
-        """Tokenize serialized TabLLM prompts into a PyTorch DataLoader."""
+        """Tokenize serialized TabLLM prompts into a dynamically padded DataLoader."""
+        prompts = [serialize_candidate(c) for c in candidates]
+        return self._make_dynamic_loader(prompts, labels=labels, shuffle=shuffle)
+
+    def _make_dynamic_loader(
+        self,
+        prompts: Sequence[str],
+        labels: Sequence[int] | None,
+        shuffle: bool,
+    ):
+        """Build a DataLoader that dynamically pads each mini-batch to its own max length."""
         import torch
-        from torch.utils.data import DataLoader, TensorDataset
+        from torch.utils.data import DataLoader, Dataset
 
         assert self._tokenizer is not None
-        prompts = [serialize_candidate(c) for c in candidates]
         encoded = self._tokenizer(
-            prompts,
-            padding=True,
+            list(prompts),
+            padding=False,
             truncation=True,
             max_length=self._max_length,
-            return_tensors="pt",
         )
-        if labels is None:
-            dataset = TensorDataset(encoded["input_ids"], encoded["attention_mask"])
-        else:
-            y = torch.tensor(labels, dtype=torch.long)
-            dataset = TensorDataset(encoded["input_ids"], encoded["attention_mask"], y)
-        return DataLoader(dataset, batch_size=self._batch_size, shuffle=shuffle)
+        all_ids = encoded["input_ids"]
+        all_masks = encoded["attention_mask"]
+        pad_id = int(self._tokenizer.pad_token_id)
+
+        class _PromptDataset(Dataset):
+            def __len__(self) -> int:
+                return len(all_ids)
+
+            def __getitem__(self, idx: int):
+                if labels is None:
+                    return all_ids[idx], all_masks[idx]
+                return all_ids[idx], all_masks[idx], int(labels[idx])
+
+        def _collate(batch):
+            max_len = max(len(item[0]) for item in batch)
+            ids = torch.full((len(batch), max_len), pad_id, dtype=torch.long)
+            masks = torch.zeros((len(batch), max_len), dtype=torch.long)
+            for row_idx, item in enumerate(batch):
+                seq = item[0]
+                m = item[1]
+                ids[row_idx, : len(seq)] = torch.tensor(seq, dtype=torch.long)
+                masks[row_idx, : len(m)] = torch.tensor(m, dtype=torch.long)
+            if labels is None:
+                return ids, masks
+            y = torch.tensor([item[2] for item in batch], dtype=torch.long)
+            return ids, masks, y
+
+        return DataLoader(_PromptDataset(), batch_size=self._batch_size, shuffle=shuffle, collate_fn=_collate)
 
     def _extract_class_logits(self, input_ids, attention_mask):
-        """Run the causal LM and return logits for the A/B/C tokens at the last position."""
+        """Compute A/B/C verbalizer logits at the last non-pad position only."""
         import torch
 
         assert self._model is not None and self._label_token_ids is not None
-        outputs = self._model(input_ids=input_ids, attention_mask=attention_mask)
         last_pos = (attention_mask.sum(dim=1) - 1).clamp(min=0)
         batch_indices = torch.arange(input_ids.size(0), device=input_ids.device)
+        token_ids = torch.tensor(self._label_token_ids, dtype=torch.long, device=input_ids.device)
+
+        causal_lm = self._model
+        if hasattr(causal_lm, "base_model") and hasattr(causal_lm.base_model, "model"):
+            causal_lm = causal_lm.base_model.model
+        backbone = getattr(causal_lm, "model", None) or getattr(causal_lm, "transformer", None)
+        lm_head = getattr(causal_lm, "lm_head", None)
+        if backbone is not None and lm_head is not None:
+            hidden_states = backbone(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state
+            last_hidden = hidden_states[batch_indices, last_pos]
+            last_logits = lm_head(last_hidden)
+            return last_logits.index_select(dim=-1, index=token_ids).float()
+
+        outputs = self._model(input_ids=input_ids, attention_mask=attention_mask)
         last_logits = outputs.logits[batch_indices, last_pos]
-        token_ids = torch.tensor(self._label_token_ids, dtype=torch.long, device=last_logits.device)
         return last_logits.index_select(dim=-1, index=token_ids).float()
 
     def _predict_loader(self, loader, device: str) -> list[list[float]]:
@@ -311,8 +353,18 @@ class M4TabLlmLoraModel:
         best_state: dict[str, Any] | None = None
         epochs_without_improve = 0
         history: list[dict[str, float]] = []
+        n_trainable = sum(p.numel() for p in trainable_params)
+        print(
+            f"[{self.name}] device={device} use_4bit={self._use_4bit and device.startswith('cuda')} "
+            f"grad_ckpt={self._gradient_checkpointing} trainable={n_trainable:,} "
+            f"batches/epoch={len(train_loader)} epochs={self._epochs}",
+            flush=True,
+        )
+
+        import time
 
         for epoch in range(1, self._epochs + 1):
+            epoch_start = time.perf_counter()
             model.train()
             optimizer.zero_grad(set_to_none=True)
             loss_sum = 0.0
@@ -334,30 +386,47 @@ class M4TabLlmLoraModel:
                     scheduler.step()
                     optimizer.zero_grad(set_to_none=True)
 
+                if epoch == 1 and (batch_idx % 25 == 0 or batch_idx == len(train_loader)):
+                    elapsed = time.perf_counter() - epoch_start
+                    print(
+                        f"[{self.name}] epoch {epoch}/{self._epochs} batch {batch_idx}/{len(train_loader)} "
+                        f"loss={loss_sum / n_batches:.4f} elapsed={elapsed:.1f}s",
+                        flush=True,
+                    )
+
             val_probs = self._predict_loader(val_loader, device)
             val_preds = [max(range(N_CLASSES), key=lambda i: (row[i], -i)) for row in val_probs]
             val_score = macro_f1(y_val, val_preds)
+            epoch_sec = time.perf_counter() - epoch_start
+            train_loss = loss_sum / max(n_batches, 1)
             history.append(
                 {
                     "epoch": epoch,
-                    "train_loss": round(loss_sum / max(n_batches, 1), 4),
+                    "train_loss": round(train_loss, 4),
                     "val_macro_f1": round(val_score, 4),
+                    "epoch_seconds": round(epoch_sec, 1),
                 }
             )
+            marker = ""
             if val_score > best_score:
                 best_score = val_score
                 best_epoch = epoch
                 best_state = self._trainable_state_dict()
                 epochs_without_improve = 0
+                marker = " *best*"
             else:
                 epochs_without_improve += 1
-                if epochs_without_improve >= self._patience:
-                    break
+            print(
+                f"[{self.name}] epoch {epoch}/{self._epochs} train_loss={train_loss:.4f} "
+                f"val_macro_f1={val_score:.4f} time={epoch_sec:.1f}s{marker}",
+                flush=True,
+            )
+            if epochs_without_improve >= self._patience:
+                break
 
         assert best_state is not None
         self._restore_trainable_state_dict(best_state)
         model.eval()
-        n_trainable = sum(p.numel() for p in trainable_params)
         return FitReport(
             val_macro_f1=best_score,
             details={
