@@ -183,10 +183,10 @@ def _build_network(
         def __init__(self) -> None:
             super().__init__()
             if pretrained_text:
-                self.text_encoder = AutoModel.from_pretrained(text_model_name)
+                self.text_encoder = AutoModel.from_pretrained(text_model_name).float()
             else:
                 config = AutoConfig.from_pretrained(text_model_name)
-                self.text_encoder = AutoModel.from_config(config)
+                self.text_encoder = AutoModel.from_config(config).float()
             if freeze_layers > 0:
                 self._freeze_text_bottom(freeze_layers)
             text_dim = int(self.text_encoder.config.hidden_size)
@@ -427,7 +427,7 @@ class M3DebertaGmuModel:
         weights = [total / (N_CLASSES * max(c, 1)) for c in counts]
         criterion = nn.CrossEntropyLoss(weight=torch.tensor(weights, dtype=torch.float32, device=device))
 
-        optimizer = torch.optim.AdamW(self._optimizer_groups(net))
+        optimizer = torch.optim.AdamW(self._optimizer_groups(net), eps=1e-6)
         total_steps = max(len(train_loader) * self._epochs, 1)
         warmup_steps = int(total_steps * self._warmup_ratio)
         scheduler = get_cosine_schedule_with_warmup(optimizer, warmup_steps, total_steps)
@@ -445,14 +445,19 @@ class M3DebertaGmuModel:
             net.train()
             loss_sum = 0.0
             n_batches = 0
-            for batch in train_loader:
+            for batch_idx, batch in enumerate(train_loader, start=1):
                 input_ids, attention_mask, x_num, x_cat, y = (t.to(device) for t in batch)
                 optimizer.zero_grad(set_to_none=True)
                 with self._amp_context(device):
                     logits, _ = net(input_ids, attention_mask, x_num, x_cat)
                     loss = criterion(logits.float(), y)
                 if not torch.isfinite(loss):
-                    raise RuntimeError(f"Non-finite training loss at epoch {epoch}; try amp='off'.")
+                    text_dtype = next(net.text_encoder.parameters()).dtype
+                    logits_finite = bool(torch.isfinite(logits).all().item())
+                    raise RuntimeError(
+                        f"Non-finite training loss at epoch {epoch}, batch {batch_idx} "
+                        f"(amp={self._amp}, text_dtype={text_dtype}, logits_finite={logits_finite})."
+                    )
                 if use_scaler:
                     scaler.scale(loss).backward()
                     scaler.unscale_(optimizer)

@@ -1,0 +1,36 @@
+# Benchmark report — split `test`
+
+Generated: 2026-12-25T03:07:58
+
+## Overall
+
+| Model | N | Accuracy | Macro-F1 (95% CI) | Weighted-F1 | Predict time (s) |
+| :--- | ---: | ---: | :--- | ---: | ---: |
+| `m1` | 221 | 0.814 | 0.808 [0.751, 0.858] | 0.806 | 0.06 |
+| `m2` | 221 | 0.814 | 0.817 [0.766, 0.864] | 0.815 | 36.08 |
+
+## Macro-F1 by pairing profile
+
+| Model | Consistent | Discrepant | Leniency_Bias | Strict_Bias | Late_Bloomer |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `m1` | 0.830 (n=182) | 0.642 (n=39) | 0.581 (n=16) | 0.667 (n=8) | 0.190 (n=15) |
+| `m2` | 0.819 (n=182) | 0.757 (n=39) | 0.663 (n=16) | 0.667 (n=8) | 0.356 (n=15) |
+
+## Confusion matrices (rows = true, columns = predicted; order: End_No_Offer, Extend_Internship, Convert_Fulltime)
+
+**m1**
+
+```
+  72    5    0
+  18   45   13
+   0    5   63
+```
+
+**m2**
+
+```
+  63   14    0
+   9   57   10
+   0    8   60
+```
+
