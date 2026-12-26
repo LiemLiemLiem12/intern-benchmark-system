@@ -596,6 +596,11 @@ class M4TabLlmLoraModel:
 
         device = self._resolve_device()
         base_model = self._load_base_model(device)
+        base_model.config.use_cache = False
+        if self._use_4bit and device.startswith("cuda"):
+            from peft import prepare_model_for_kbit_training
+
+            base_model = prepare_model_for_kbit_training(base_model, use_gradient_checkpointing=False)
         model = PeftModel.from_pretrained(base_model, str(adapter_dir))
         model.eval()
         self._model = model
