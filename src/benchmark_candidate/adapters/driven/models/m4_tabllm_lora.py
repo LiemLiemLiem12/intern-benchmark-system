@@ -171,6 +171,7 @@ class M4TabLlmLoraModel:
         warmup_ratio: float = 0.1,
         max_grad_norm: float = 1.0,
         label_smoothing: float = 0.05,
+        focal_gamma: float = 0.0,
         lora_r: int = 16,
         lora_alpha: int = 32,
         lora_dropout: float = 0.1,
@@ -192,6 +193,8 @@ class M4TabLlmLoraModel:
     ) -> None:
         if not (0.0 <= label_smoothing < 1.0):
             raise ValueError(f"label_smoothing ({label_smoothing}) must be in [0.0, 1.0).")
+        if focal_gamma < 0.0:
+            raise ValueError(f"focal_gamma ({focal_gamma}) must be >= 0.0.")
         self.name = name
         self._llm_model_name = str(llm_model_name)
         self._max_length = int(max_length)
@@ -204,6 +207,7 @@ class M4TabLlmLoraModel:
         self._warmup_ratio = float(warmup_ratio)
         self._max_grad_norm = float(max_grad_norm)
         self._label_smoothing = float(label_smoothing)
+        self._focal_gamma = float(focal_gamma)
         self._lora_r = int(lora_r)
         self._lora_alpha = int(lora_alpha)
         self._lora_dropout = float(lora_dropout)
@@ -424,10 +428,29 @@ class M4TabLlmLoraModel:
         counts = [y_train.count(cls_idx) for cls_idx in range(N_CLASSES)]
         total = len(y_train)
         weights = [total / (N_CLASSES * max(c, 1)) for c in counts]
-        criterion = nn.CrossEntropyLoss(
-            weight=torch.tensor(weights, dtype=torch.float32, device=device),
-            label_smoothing=self._label_smoothing,
-        )
+        class_weight_tensor = torch.tensor(weights, dtype=torch.float32, device=device)
+        if self._focal_gamma > 0.0:
+            gamma = self._focal_gamma
+            smoothing = self._label_smoothing
+
+            def criterion(logits, targets):
+                """Compute class-weighted focal loss using true target probabilities."""
+                ce_loss = nn.functional.cross_entropy(
+                    logits,
+                    targets,
+                    weight=class_weight_tensor,
+                    reduction="none",
+                    label_smoothing=smoothing,
+                )
+                log_probs = nn.functional.log_softmax(logits, dim=-1)
+                pt = log_probs.gather(dim=-1, index=targets.unsqueeze(1)).squeeze(1).exp().clamp(1e-6, 1.0)
+                denom = class_weight_tensor.index_select(0, targets).sum().clamp(min=1e-6)
+                return (((1.0 - pt) ** gamma) * ce_loss).sum() / denom
+        else:
+            criterion = nn.CrossEntropyLoss(
+                weight=class_weight_tensor,
+                label_smoothing=self._label_smoothing,
+            )
 
         trainable_params = [p for p in model.parameters() if p.requires_grad]
         optimizer = torch.optim.AdamW(trainable_params, lr=self._lr, weight_decay=self._weight_decay)
@@ -445,8 +468,8 @@ class M4TabLlmLoraModel:
         print(
             f"[{self.name}] device={device} use_4bit={self._use_4bit and device.startswith('cuda')} "
             f"grad_ckpt={self._gradient_checkpointing} feature_hints={self._include_feature_hints} "
-            f"rubric={self._include_rubric} trainable={n_trainable:,} "
-            f"batches/epoch={len(train_loader)} epochs={self._epochs}",
+            f"rubric={self._include_rubric} focal_gamma={self._focal_gamma} "
+            f"trainable={n_trainable:,} batches/epoch={len(train_loader)} epochs={self._epochs}",
             flush=True,
         )
 
@@ -528,6 +551,7 @@ class M4TabLlmLoraModel:
                 "best_epoch": best_epoch,
                 "epochs_ran": len(history),
                 "label_token_ids": self._label_token_ids,
+                "focal_gamma": self._focal_gamma,
                 "include_feature_hints": self._include_feature_hints,
                 "include_rubric": self._include_rubric,
                 "hint_stats": self._hint_stats,
@@ -563,6 +587,7 @@ class M4TabLlmLoraModel:
             "batch_size": self._batch_size,
             "grad_accum_steps": self._grad_accum_steps,
             "label_smoothing": self._label_smoothing,
+            "focal_gamma": self._focal_gamma,
             "lora_r": self._lora_r,
             "lora_alpha": self._lora_alpha,
             "lora_dropout": self._lora_dropout,
@@ -595,6 +620,7 @@ class M4TabLlmLoraModel:
         self._batch_size = int(metadata["batch_size"])
         self._grad_accum_steps = int(metadata.get("grad_accum_steps", 4))
         self._label_smoothing = float(metadata.get("label_smoothing", 0.0))
+        self._focal_gamma = float(metadata.get("focal_gamma", 0.0))
         self._lora_r = int(metadata["lora_r"])
         self._lora_alpha = int(metadata["lora_alpha"])
         self._lora_dropout = float(metadata["lora_dropout"])

@@ -67,6 +67,11 @@ models:
   #   adapter: precomputed
   #   predictions: [runs/predictions/m4_v3_val.csv, runs/predictions/m4_v3_test.csv]
 
+  # M4-V4: focal loss (gamma=1.5) on top of M4-V2, train on Colab (configs/colab.yaml).
+  # m4_v4:
+  #   adapter: precomputed
+  #   predictions: [runs/predictions/m4_v4_val.csv, runs/predictions/m4_v4_test.csv]
+
   # M4-V5a: attention-only LoRA (r=8) speed check on Colab (configs/colab.yaml).
   # m4_v5a:
   #   adapter: precomputed
