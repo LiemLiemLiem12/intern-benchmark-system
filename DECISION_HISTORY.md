@@ -1,7 +1,7 @@
 # Lịch sử Lựa chọn & Quyết định Dự án (Decision History)
 
 **Dự án:** Mô hình Học máy Chấm điểm & Đánh giá Ứng viên Thực tập (`BENCHMARK-CANDIDATE` - KLTN)  
-**Cập nhật lần cuối:** 2026-12-25
+**Cập nhật lần cuối:** 2026-12-26
 
 ---
 
@@ -201,56 +201,91 @@
 
 ---
 
-## 7. Agent Governance & Repository Guidelines (`AGENTS.md`)
+## 7. Quy tắc Quản trị Agent & Hướng dẫn Repository (`AGENTS.md`)
 
-**Status:** Approved & added on **2026-12-25** (written in English).
+**Trạng thái:** Đã duyệt & bổ sung ngày **2026-12-25** *(chuyển sang tiếng Việt ngày 2026-12-26)*.
 
-- Created `AGENTS.md` at the repository root documenting the Hexagonal architecture, repository map, architectural/data invariants, `datasets/raw/` vs `datasets/processed/` boundary, `bc` CLI, model extension workflow, and current gaps (`M2`–`M4`, `configs/colab.yaml`, `tests/`).
-- Enforced four mandatory agent rules:
-  1. Never read, write, create, or print `.env`, `.env.*` (including `.env.example`), secret/credential files, or secret-bearing env vars; non-secret project configs (`configs/*.yaml`, `pyproject.toml`) remain allowed.
-  2. Always present a plan and wait for user approval before modifying any code, model config, or data pipeline (read-only questions do not require approval).
-  3. Keep comments minimal — one-line function/class purpose comments only, no verbose business-logic comments or edit rationales in source code (applies to new/modified code only).
-  4. Automatically log substantive decisions to `DECISION_HISTORY.md` in English (relevant section + timestamped `Changelog` entry), keeping prior Vietnamese entries intact.
-
----
-
-## 8. M2 Local Execution & Hyperparameter Configuration (`m2_bert_catboost`)
-
-**Status:** Approved & implemented on **2026-12-25** (written in English).
-
-- **Execution environment:** M2 (`m2_bert_catboost`) runs directly on the local machine instead of Google Colab to iterate faster on the lightweight two-stage hybrid model.
-- **Text encoder:** Frozen `bert-base-uncased` via `transformers` (`AutoTokenizer` + `AutoModel`, `eval()`, `torch.no_grad()`), `max_length=256`, `batch_size=32`, masked `mean` pooling (768-dim embedding), `device="auto"` (`cuda` if available, else `cpu`).
-- **Tabular fusion & classifier:** Native CatBoost handling of the 3 categorical columns (`department`, `education_level`, `work_mode` via `cat_features=[0, 1, 2]`) concatenated with the 11 numeric columns and 768 embedding floats (no `pandas` dependency added).
-- **Training & tuning:** `CatBoostClassifier(loss_function="MultiClass", eval_metric="TotalF1:average=Macro", auto_class_weights="Balanced", iterations=1000, learning_rate=0.05, l2_leaf_reg=3.0, early_stopping_rounds=50, random_seed=42)` with `depth_grid=[4, 6]` selected by `val` Macro-F1 (ties keep the smaller depth).
-- **Artifact storage:** Saves `runs/artifacts/m2/model.cbm` and `metadata.json`; the frozen BERT backbone is lazily reloaded from the Hugging Face cache at inference time.
+- Tạo `AGENTS.md` tại thư mục gốc tài liệu hóa kiến trúc Hexagonal, sơ đồ thư mục, các bất biến kiến trúc/dữ liệu, ranh giới `datasets/raw/` vs `datasets/processed/`, CLI `bc`, quy trình mở rộng mô hình, và các khoảng trống tại thời điểm tạo (`M2`–`M4`, `configs/colab.yaml`, `tests/`).
+- Ban hành 4 quy tắc bắt buộc cho coding agent:
+  1. Tuyệt đối không đọc, ghi, tạo hoặc in `.env`, `.env.*` (kể cả `.env.example`), file chứng chỉ/bí mật, hoặc biến môi trường chứa secret; các file cấu hình dự án không nhạy cảm (`configs/*.yaml`, `pyproject.toml`) vẫn được phép dùng.
+  2. Luôn trình bày kế hoạch ngắn gọn và chờ người dùng duyệt trước khi sửa bất kỳ file code, cấu hình mô hình hoặc pipeline dữ liệu nào (câu hỏi chỉ đọc/giải thích không cần xin phép trước).
+  3. Giữ comment tối giản — chỉ viết docstring/comment 1 dòng nêu mục đích hàm/lớp, không viết giải thích nghiệp vụ dài dòng hay lý do chỉnh sửa trong code nguồn (áp dụng cho code mới/sửa).
+  4. Tự động ghi nhận các quyết định quan trọng vào `DECISION_HISTORY.md` (cập nhật vào mục tương ứng + nối thêm dòng có timestamp vào `Nhật ký thay đổi`).
 
 ---
 
-## 9. M3 Colab Execution & Hyperparameter Configuration (`m3_deberta_gmu`)
+## 8. Thực thi M2 trên Máy Local & Cấu hình Siêu tham số (`m2_bert_catboost`)
 
-**Status:** Approved & implemented on **2026-12-25** (written in English).
+**Trạng thái:** Đã duyệt & triển khai ngày **2026-12-25**.
 
-- **Execution environment:** M3 (`m3_deberta_gmu`) is trained on **Google Colab (GPU T4+)** using `configs/colab.yaml` and `notebooks/train_m3_colab.ipynb`, then integrated into local benchmarks via the `precomputed` adapter (`runs/predictions/m3_val.csv`, `runs/predictions/m3_test.csv`).
-- **Text branch:** End-to-end fine-tuned `microsoft/deberta-v3-base` (`max_length=256`, masked mean pooling, configurable `freeze_layers=0` to allow freezing bottom layers if overfitting occurs).
-- **Tabular branch:** Train-only `_TabularPreprocessor` (numeric standardization + categorical vocab with index `0` for unseen values) feeding a lightweight pre-norm FT-Transformer (`ft_d_token=64`, `ft_n_heads=4`, `ft_n_layers=2`, `ft_ff_mult=2`, `[CLS]` readout).
-- **Fusion & head:** Gated Multimodal Unit (GMU, `d_fusion=128`, `dropout=0.2`) with `LayerNorm` on each modality input and sigmoid gate `z` balancing text vs. tabular representations before a 3-class linear head. Logs `val_mean_text_gate` per epoch for interpretability.
-- **Optimization & stability:** Class-weighted `CrossEntropyLoss`, `AdamW` with differential LR (`text_lr=2e-5`, `head_lr=3e-4`, `eps=1e-6`, `weight_decay=0.01`, no decay on biases/norms), cosine schedule with `warmup_ratio=0.1`, gradient clipping (`max_grad_norm=1.0`), `batch_size=16`, `epochs=10`, early stopping (`patience=4`) on `val` Macro-F1, `amp="off"` by default, explicit `.float()` cast on `text_encoder` after loading so master weights are always `torch.float32`, `seed=42`.
-- **Dependencies & artifacts:** Added `sentencepiece` and `protobuf>=7.36.1` to the `deep` extra in `pyproject.toml` (matching `sentencepiece`'s generated proto version on Colab). Saves `model.pt` (`state_dict`) and `metadata.json` (including serialized `_TabularPreprocessor`).
-- **Baseline result & overfitting diagnosis:** Baseline `m3` (`freeze_layers=0`, `epochs=10`, no label smoothing) achieved `val` Macro-F1 `0.837` → `test` Macro-F1 `0.745` (`mean_max_p=0.945`, `62.9%` test predictions `> 0.99`), showing severe overfitting and text modality dominance (`CAND_0085` and `CAND_0091` predicted `Convert_Fulltime` despite low KPI/rating).
-- **Ablation (`m3_tuned`):** Added backward-compatible adapter options (`label_smoothing`, `aux_tab_loss_weight`, `text_modality_dropout`; all default to `0.0`). Configured `m3_tuned` in `configs/colab.yaml` with `freeze_layers=9`, `text_lr=1e-5`, `head_lr=1.5e-4`, `ft_d_token=32`, `ft_n_layers=1`, `d_fusion=64`, `dropout=0.35`, `weight_decay=0.05`, `label_smoothing=0.08`, `aux_tab_loss_weight=0.4`, `text_modality_dropout=0.2`, `epochs=15`, `patience=5`, `seed=42`. Parameterized `notebooks/train_m3_colab.ipynb` with `MODEL_NAME = "m3_tuned"`.
-- **Ablation result & report:** `m3_tuned` reduced the `val → test` gap (`9.2 → 3.0` pts), cured overconfidence (`62.9% → 0.0%` predictions `> 0.99`), raised `Discrepant` (`0.622 → 0.708`), and achieved the highest `Leniency_Bias` (`0.719` vs `m2` `0.663`, `m1` `0.581`), though overall test Macro-F1 dipped (`0.745 → 0.725`). Finalized findings in `documents/m3_report.md`.
+- **Môi trường chạy:** M2 (`m2_bert_catboost`) chạy trực tiếp trên máy local thay vì Google Colab để thử nghiệm nhanh hơn với mô hình lai 2 giai đoạn gọn nhẹ.
+- **Bộ mã hóa văn bản (Text encoder):** Đóng băng `bert-base-uncased` qua `transformers` (`AutoTokenizer` + `AutoModel`, `eval()`, `torch.no_grad()`), `max_length=256`, `batch_size=32`, masked `mean` pooling (vector 768 chiều), `device="auto"` (`cuda` nếu có, ngược lại `cpu`).
+- **Hợp nhất dữ liệu bảng & bộ phân loại:** Tận dụng cơ chế xử lý biến phân loại nguyên bản của CatBoost cho 3 cột (`department`, `education_level`, `work_mode` qua `cat_features=[0, 1, 2]`), ghép với 11 cột số và 768 chiều embedding (không thêm phụ thuộc `pandas`).
+- **Huấn luyện & tinh chỉnh:** `CatBoostClassifier(loss_function="MultiClass", eval_metric="TotalF1:average=Macro", auto_class_weights="Balanced", iterations=1000, learning_rate=0.05, l2_leaf_reg=3.0, early_stopping_rounds=50, random_seed=42)` với `depth_grid=[4, 6]` chọn theo `val` Macro-F1 (nếu bằng điểm thì giữ cây nông hơn).
+- **Lưu trữ artifact:** Lưu `runs/artifacts/m2/model.cbm` và `metadata.json`; backbone BERT đóng băng được nạp trễ (lazy reload) từ bộ nhớ đệm Hugging Face khi suy luận.
 
 ---
 
-## 10. M4 Colab Execution & Hyperparameter Configuration (`m4_tabllm_lora`)
+## 9. Thực thi M3 trên Colab & Cấu hình Siêu tham số (`m3_deberta_gmu`)
 
-**Status:** Approved & implemented on **2026-12-26** (written in English).
+**Trạng thái:** Đã duyệt & triển khai ngày **2026-12-25** *(kèm ablation `m3_tuned` ngày 2026-12-26)*.
 
-- **Execution environment:** Google Colab GPU (T4+) using `configs/colab.yaml` and `notebooks/train_m4_colab.ipynb`, integrated back locally via `precomputed` (`runs/predictions/m4_val.csv`, `runs/predictions/m4_test.csv`).
-- **Base model:** Open-weight `Qwen/Qwen2.5-3B-Instruct` (no HF gated access token required), loaded in 4-bit NF4 (`use_4bit=true`, `bnb_4bit_compute_dtype=float16`, `device_map={"": 0}`) with gradient checkpointing.
-- **Method (TabLLM verbalizer-logit classification):** Serializes all 14 tabular features + `mentor_review_text` inside the adapter (no hardcoded decision rules, zero leakage). Extracts single-token logits for `(" A", " B", " C")` (fallback `("A", "B", "C")`) at the final prompt position and optimizes class-weighted `CrossEntropyLoss(label_smoothing=0.05)` without `GradScaler`.
-- **LoRA & optimization:** `r=16`, `lora_alpha=32`, `lora_dropout=0.1` on attention and MLP projections (`q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`), `max_length=384`, `batch_size=4`, `grad_accum_steps=4` (effective batch 16), `gradient_checkpointing=false`, `lr=1.5e-4`, `weight_decay=0.01`, `warmup_ratio=0.1`, `max_grad_norm=1.0`, `epochs=4`, `patience=2` on `val` Macro-F1, `seed=42`. Uses last-token-only `lm_head` projection, dynamic per-batch padding, and flushed per-epoch progress logging for fast Colab T4 execution.
-- **Artifacts:** Saves compact PEFT adapter directory (`runs/artifacts/m4/adapter/`) and `metadata.json`.
+- **Môi trường chạy:** M3 (`m3_deberta_gmu`) được huấn luyện trên **Google Colab (GPU T4+)** qua `configs/colab.yaml` và `notebooks/train_m3_colab.ipynb`, sau đó tích hợp về local qua adapter `precomputed` (`runs/predictions/m3_val.csv`, `runs/predictions/m3_test.csv`).
+- **Nhánh văn bản:** Fine-tune đầu-cuối `microsoft/deberta-v3-base` (`max_length=256`, masked mean pooling, hỗ trợ `freeze_layers=0` có thể chỉnh để đóng băng các lớp dưới khi cần giảm overfitting).
+- **Nhánh dữ liệu bảng:** `_TabularPreprocessor` chỉ fit trên `train` (chuẩn hóa biến số + lập từ vựng biến phân loại với index `0` cho giá trị chưa gặp), đưa vào mạng pre-norm FT-Transformer gọn nhẹ (`ft_d_token=64`, `ft_n_heads=4`, `ft_n_layers=2`, `ft_ff_mult=2`, đọc từ token `[CLS]`).
+- **Hợp nhất & đầu phân loại:** Gated Multimodal Unit (GMU, `d_fusion=128`, `dropout=0.2`) có `LayerNorm` cho từng nhánh đầu vào và cổng sigmoid `z` cân bằng giữa biểu diễn văn bản và dữ liệu bảng trước lớp tuyến tính 3 nhãn. Ghi lại `val_mean_text_gate` mỗi epoch để phục vụ giải thích mô hình.
+- **Tối ưu hóa & độ ổn định:** `CrossEntropyLoss` có trọng số lớp cân bằng, `AdamW` với tốc độ học phân tầng (`text_lr=2e-5`, `head_lr=3e-4`, `eps=1e-6`, `weight_decay=0.01`, không áp weight decay lên bias/norm), lịch cosine với `warmup_ratio=0.1`, cắt gradient (`max_grad_norm=1.0`), `batch_size=16`, `epochs=10`, dừng sớm (`patience=4`) theo `val` Macro-F1, mặc định `amp="off"`, ép kiểu `.float()` tường minh cho `text_encoder` sau khi nạp để trọng số gốc luôn là `torch.float32`, `seed=42`.
+- **Phụ thuộc & artifact:** Bổ sung `sentencepiece` và `protobuf>=7.36.1` vào nhóm `deep` trong `pyproject.toml` (khớp phiên bản proto của `sentencepiece` trên Colab). Lưu `model.pt` (`state_dict`) và `metadata.json` (gồm cả `_TabularPreprocessor` đã tuần tự hóa).
+- **Kết quả baseline & chẩn đoán overfitting:** Bản `m3` gốc (`freeze_layers=0`, `epochs=10`, không label smoothing) đạt `val` Macro-F1 `0.837` → `test` Macro-F1 `0.745` (`mean_max_p=0.945`, `62.9%` dự đoán tập `test` `> 0.99`), bộc lộ hiện tượng học vẹt (overfitting) nặng và nhánh văn bản lấn át nhánh bảng (`CAND_0085` và `CAND_0091` bị đoán nhầm thành `Convert_Fulltime` dù KPI/rating thấp).
+- **Ablation (`m3_tuned`):** Bổ sung các tham số tương thích ngược (`label_smoothing`, `aux_tab_loss_weight`, `text_modality_dropout`; mặc định đều là `0.0`). Cấu hình `m3_tuned` trong `configs/colab.yaml` với `freeze_layers=9`, `text_lr=1e-5`, `head_lr=1.5e-4`, `ft_d_token=32`, `ft_n_layers=1`, `d_fusion=64`, `dropout=0.35`, `weight_decay=0.05`, `label_smoothing=0.08`, `aux_tab_loss_weight=0.4`, `text_modality_dropout=0.2`, `epochs=15`, `patience=5`, `seed=42`. Tham số hóa `notebooks/train_m3_colab.ipynb` với `MODEL_NAME = "m3_tuned"`.
+- **Kết quả ablation & báo cáo:** `m3_tuned` kéo giảm khoảng cách `val → test` (`9.2 → 3.0` điểm), triệt tiêu tình trạng tự tin ảo (`62.9% → 0.0%` dự đoán `> 0.99`), nâng nhóm `Discrepant` (`0.622 → 0.708`) và đạt điểm `Leniency_Bias` cao nhất toàn bộ các mô hình (`0.719` so với `m2` `0.663`, `m1` `0.581`), dù Macro-F1 tổng thể trên `test` giảm nhẹ (`0.745 → 0.725`). Tổng kết chi tiết trong `documents/m3_report.md`.
+
+---
+
+## 10. Thực thi M4 trên Colab & Cấu hình Siêu tham số (`m4_tabllm_lora`)
+
+**Trạng thái:** Đã duyệt & triển khai ngày **2026-12-26**.
+
+- **Môi trường chạy:** Google Colab GPU (T4+) qua `configs/colab.yaml` và `notebooks/train_m4_colab.ipynb`, tích hợp về local qua `precomputed` (`runs/predictions/m4_val.csv`, `runs/predictions/m4_test.csv`).
+- **Mô hình nền (Base model):** `Qwen/Qwen2.5-3B-Instruct` mã nguồn mở (không cần HF token xin quyền truy cập), nạp ở chế độ lượng tử hóa 4-bit NF4 (`use_4bit=true`, `bnb_4bit_compute_dtype=float16`, `device_map={"": 0}`) kèm gradient checkpointing.
+- **Phương pháp (TabLLM phân loại qua verbalizer logits):** Chuyển đổi toàn bộ 14 đặc trưng bảng + `mentor_review_text` thành văn bản tiếng Anh ngay trong adapter (không nhồi luật quyết định cứng, không rò rỉ nhãn). Trích xuất logits của 3 token đơn `(" A", " B", " C")` (dự phòng `("A", "B", "C")`) tại vị trí cuối prompt và tối ưu `CrossEntropyLoss(label_smoothing=0.05)` có cân bằng trọng số lớp (không dùng `GradScaler`).
+- **LoRA & tối ưu hóa:** `r=16`, `lora_alpha=32`, `lora_dropout=0.1` gắn trên các lớp chiếu attention và MLP (`q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`), `max_length=384`, `batch_size=4`, `grad_accum_steps=4` (batch hiệu dụng = 16), `gradient_checkpointing=true` (bắt buộc bật để không tràn 16 GB VRAM trên Colab T4), `lr=1.5e-4`, `weight_decay=0.01`, `warmup_ratio=0.1`, `max_grad_norm=1.0`, `epochs=4`, `patience=2` theo `val` Macro-F1, `seed=42`. Chỉ chiếu `lm_head` trên đúng 1 token cuối cùng, kết hợp dynamic padding theo từng batch và in log tiến độ trực tiếp sau mỗi epoch.
+- **Artifact:** Lưu thư mục adapter PEFT gọn nhẹ (`runs/artifacts/m4/adapter/`) và `metadata.json`.
+- **Kết quả benchmark cuối cùng & báo cáo:** `m4` xếp **hạng #1 toàn cục** trên tập `test` (`N=221`) với Accuracy `0.828`, Macro-F1 `0.831` (`[0.783, 0.877]`), Weighted-F1 `0.829`, `0` lỗi đối cực (`0 <-> 2`), chênh lệch `val → test` cực thấp (`0.006`: `0.837 → 0.831`), `0.0%` dự đoán `> 0.99`, và đạt Accuracy `93.3%` (`14/15`, Macro-F1 `0.543`) trên nhóm `Late_Bloomer`. Tổng kết chi tiết trong `documents/m4_report.md`.
+
+---
+
+## 11. Quyết định Chọn M4 làm Mô hình Chính & Lộ trình Ablation Sạch (Flow 2 — Niêm phong Tập `test`)
+
+**Trạng thái:** Đã chốt & rà soát chống rò rỉ tập `test` ngày **2026-12-26** — *mới chốt quy trình và lộ trình tài liệu, chưa sửa code thực thi*.
+
+- **Mô hình được chọn:** **`m4` (`m4_tabllm_lora` — `Qwen/Qwen2.5-3B-Instruct` + 4-bit QLoRA TabLLM)** được chọn làm mô hình trung tâm để cải tiến dựa trên báo cáo đối sánh 4 trường phái (`documents/benchmark_comparison_report.md`, `documents/benchmark_comparison_simple.md`):
+  - Dẫn đầu mọi chỉ số tổng thể trên `test`: Accuracy `0.828`, Macro-F1 `0.831 [0.783, 0.877]`, Weighted-F1 `0.829`, `0` lỗi đối cực (`0 <-> 2`).
+  - Hiệu chỉnh xác suất (calibration) tốt nhất (`ECE=0.049`, `Brier=0.257`, `NLL=0.435`, `0.0% > 0.99`) và độ chênh `val → test` nhỏ nhất (`0.006`).
+  - Vượt trội ở nhóm khó `Late_Bloomer` (`14/15 = 93.3%` Accuracy, Macro-F1 `0.543`); thắng có ý nghĩa thống kê trước `m3` (`p=0.0054`) và `m3_tuned` (`p=0.0007`), tuy chưa tách biệt thống kê hoàn toàn khỏi `m2` (`p=0.7283`) và `m1` (`p=0.7877`) do cỡ mẫu `test` nhỏ (`N=221`).
+- **Quy trình thực nghiệm bắt buộc — Flow 2 (2 Pha niêm phong tập `test`):**
+  - **Pha 1 (Thử nghiệm & chọn lọc — chỉ mở `train`/`val`):** mọi lượt cải tiến (`M4-V1..M4-V5`) chỉ thay đổi **1 nhóm yếu tố/lượt**, chỉ đánh giá và ra quyết định `Giữ / Loại bỏ` trên `val` (`N=116`, theo dõi `Macro-F1` kèm `NLL`, `Brier`, `ECE` và confusion matrix). Notebook Colab có thể xuất sẵn file `*_test.csv` để khỏi chạy lại GPU, nhưng **tuyệt đối không chấm `--split test`** ở Pha 1. Tuyệt đối không đọc `pairing_profile`/`nine_box_category` khi train.
+  - **Pha 2 (Mở khóa `test` đúng 1 lần duy nhất):** sau khi chốt xong cấu hình tốt nhất ở Pha 1 (cam kết không quay lại sửa mô hình), chạy một lệnh `bc benchmark --models ... --split test` để xuất trọn vẹn bảng Ablation cuối cùng cho báo cáo KLTN.
+- **Kết quả thanh lọc các hạng mục bị nhiễm `test` / ngoài phạm vi `M4` (đối chiếu độc lập trên `train` + `val`):**
+  - **Loại bỏ khỏi Ablation ML:**
+    - `A1` (*Policy / Rule Guard*): trên `val`, `m4` đã tuân thủ đúng quy chế `47/47` mẫu (`10` mẫu `att < 60%`, `37` mẫu `60–75%`, `0` lỗi); ý tưởng trước đây xuất phát từ ca `CAND_0113` ở `test`. *(Chỉ giữ như quy tắc nghiệp vụ minh bạch ở tầng UI/App nếu triển khai Demo.)*
+    - `A3` (*Calibrated Ensemble `m2 + m4`* & bản nháp `A3_raw`): xuất phát từ phép trộn hậu kiểm `50/50` trên `test` và giả định `m4` yếu ở `Strict_Bias` (thực tế trên `val`, `m4` đúng `8/8` ở `Strict_Bias`); đồng thời `m2` đã early-stop trên `val` (`0.8975` vs `0.837`) gây lệch khi dò trọng số và nằm ngoài phạm vi cải tiến bản thân `m4`.
+    - `B3` (*Few-Shot Anchor Examples*): rủi ro cherry-picking theo lỗi `test` và tăng độ dài prompt dễ vượt `max_length=384` trên T4.
+    - `C4` (*Scale-up `Qwen2.5-7B`*): động cơ cũ dựa trên `p-value` của `test` và vượt giới hạn 16 GB VRAM Colab T4 *(chuyển sang mục Hướng phát triển)*.
+    - Chi tiết nhắc từ đơn lẻ `"Unfortunately"` trong `B2`: xuất phát từ `CAND_0127` ở `test`, không hề xuất hiện trong `19` ca lỗi `val` của `m4`.
+  - **Tách riêng sang tính năng Demo:** `B4` (*Self-Explanation XAI*) không thay đổi xác suất/điểm benchmark.
+- **3 quy luật lỗi thật sự ghi nhận độc lập trên `val` (`N=116`, `CM = [[39, 7, 0], [4, 30, 4], [0, 4, 28]]`, `19` ca sai):**
+  1. `7/7` lỗi của lớp `0` đều là nới tay `True 0 → Pred 1` (dù `tasks_completed_3m` chỉ `1–6`, `job_involvement=1–2`).
+  2. `4/4` lỗi `True 1 → Pred 2` có `KPI` trung bình (`61.5–68.2`) kèm nhận xét tròn vai thường quy; thêm `2` lỗi `Leniency_Bias` (`CAND_0280`, `CAND_0286`) có `mentor_rating = 4.96–5.0` lệch hẳn với `KPI ≈ 70–72` và `attendance ≈ 65–67%`.
+  3. `19/19` lỗi đều nằm ở biên lân cận (`0 ↔ 1` hoặc `1 ↔ 2`), `0` lỗi đối cực `0 ↔ 2`.
+- **Lộ trình cải tiến `M4` đã làm sạch (100% từ `train` + `val`):**
+  - **`M4-V1` (Local CPU) — Hiệu chỉnh Class-Prior có chính quy hóa (`l2_reg = 0.002`):** *(Đã hoàn tất Pha 1 ngày 2026-12-26 — **Giữ**)* cài đặt adapter `class_prior_calibration` (`m4_v1`), tìm được `weights = [2.6, 1.2, 1.0]` ổn định qua 5-fold CV trong `val`. Trên `val` (`N=116`): Acc `0.836 → 0.845`, Macro-F1 `0.837 → 0.846` (CV `0.848`), NLL `0.390 → 0.367` (CV `0.370`), Brier `0.230 → 0.221`, ECE `0.056 → 0.055`, tăng F1 cả 3 lớp (`[0.879, 0.769, 0.889]`), `0` lỗi đối cực. Tập `test` vẫn niêm phong.
+  - **`M4-V2` (Colab GPU) — Tóm tắt đặc trưng định lượng chuẩn hóa từ `train` (`Quantitative Feature Hints`):** *(Đã code sẵn sàng chạy Colab ngày 2026-12-26)* bổ sung cờ `include_feature_hints=False` (tương thích ngược) vào `m4_tabllm_lora.py`, fit mean/std và `p10/p90` của `z_gap = z(mentor_rating) - z(kpi_execution_score)` chỉ trên `train.csv`, chèn 2 dòng tóm tắt định lượng (`Attendance tier`, `Rating vs KPI gap`). Cấu hình `m4_v2` trong `configs/colab.yaml`, cập nhật `notebooks/train_m4_colab.ipynb` tuân thủ Flow 2 (chỉ chấm `--split val`, xuất thầm `m4_v2_test.csv` không in điểm `test`).
+  - **`M4-V3` (Colab GPU) — Rubric Prompt tổng quát theo 2 trục Hiệu suất × Tiềm năng *(đã khử chi tiết `test`)*:** phân biệt rõ *"hoàn thành thường quy mức trung bình → Extend"* với *"hiệu suất & tiềm năng vượt chuẩn → Convert"*.
+  - **`M4-V4` (Colab GPU) — Focal Loss (`gamma = 1.5`):** tập trung học vùng biên lân cận `0 ↔ 1` và `1 ↔ 2`.
+  - **`M4-V5a` (Colab GPU) — Attention-only LoRA (`q/k/v/o_proj`, `r=8`, `alpha=16`):** *(Đã cấu hình sẵn sàng chạy trước `M4-V2` ngày 2026-12-26)* giữ nguyên prompt gốc (`include_feature_hints=false`) và mọi siêu tham số khác của `m4` để kiểm chứng riêng tốc độ train T4 và chất lượng `val` trước khi dùng làm nền nhanh cho `M4-V2..V4`.
+  - **`M4-V5b` (Colab GPU) — Multi-Seed Ensemble (`42, 123, 2026`):** giữ ở cuối Pha 1, chỉ chạy 1 lần trên cấu hình thắng cuối cùng trước khi sang Pha 2.
+- **Thứ tự triển khai:** `M4-V1` (Local CPU) → **`M4-V5a`** (Colab) → `M4-V2` (Colab) → `M4-V3` (Colab) → `M4-V4` (Colab) → `M4-V5b` (Colab) → **Pha 2: chấm `test` 1 lần duy nhất**.
 
 ---
 
@@ -262,11 +297,19 @@
 - **2026-12-22 23:26:** Hoàn tất xây dựng & kiểm định pipeline `src/build_dataset.py` (`SEED=42`). Xuất thành công **991 hồ sơ đa phương thức sạch** (`train.csv`: 654, `val.csv`: 116, `test.csv`: 221), cân bằng trên 9 ngành nghề (108–112 mẫu/ngành) và 3 nhãn đầu ra (`End_No_Offer`: 379, `Extend_Internship`: 319, `Convert_Fulltime`: 293), kèm bảng truy vết nguồn `lineage_and_audit.csv` và tài liệu mô tả `datasets/processed/DATASET_CARD.md`.
 - **2026-12-23 00:14:** Chốt danh sách **4 mô hình Đa phương thức chính** cho bảng Benchmark theo khung `1 Cổ điển + 1 Nền tảng + 2 SOTA`: `M1` (`TF-IDF + Tabular → Linear SVM`), `M2` (`BERT-base + Tabular → CatBoost`), `M3` (`DeBERTa-v3 + FT-Transformer + Gated Multimodal Unit`), và `M4` (Hướng 2B — `TabLLM: Table-to-Text Serialization + LoRA Fine-tuned LLM`). Bổ sung trích dẫn IEEE của các bài báo gốc.
 - **2026-12-23 00:35:** Chốt kiến trúc **Hexagonal (driving / inbound port / outbound port / driven)** với lõi domain duy nhất, package `benchmark_candidate`, huấn luyện toàn bộ trên **Google Colab**. Phạm vi bước đầu: dựng khung (domain, ports, use case, CLI, CSV repository, contract test) và hiện thực `M1` chạy end-to-end. Chi tiết xem mục 5.
-- **2026-12-25 01:06:** Added English `AGENTS.md` documenting the Hexagonal architecture, data layout (`datasets/raw/` vs `datasets/processed/`), invariants, CLI, and current gaps. Established mandatory rules for blocking `.env`/secret config access, plan-before-code approval, minimal one-line function comments, and automatic English decision logging to `DECISION_HISTORY.md` (preserving existing Vietnamese history). See Section 7.
-- **2026-12-25 03:02:** Implemented M2 (`m2_bert_catboost`) adapter for local execution using frozen `bert-base-uncased` masked mean-pooled embeddings (`max_length=256`, `batch_size=32`, `device=auto`) + native CatBoost `cat_features` (`auto_class_weights="Balanced"`, `depth_grid=[4, 6]`, early stopping on `val` Macro-F1). Registered in `model_registry.py` and configured in `configs/benchmark.yaml`. See Section 8.
-- **2026-12-25 19:52:** Implemented M3 (`m3_deberta_gmu`) adapter for Google Colab GPU training (`microsoft/deberta-v3-base` + FT-Transformer + GMU, differential LR, class-weighted CE, `amp="off"` default, configurable `freeze_layers`), registered in `model_registry.py`, added `configs/colab.yaml`, commented `precomputed` slot in `configs/benchmark.yaml`, added `sentencepiece`/`protobuf` to `pyproject.toml` `deep` extra, and created `notebooks/train_m3_colab.ipynb`. See Section 9.
-- **2026-12-25 20:35:** Pinned `protobuf>=7.36.1` in `pyproject.toml` `deep` extra to resolve `sentencepiece` gencode/runtime mismatch on Colab (`6.33.6`), and hardened `notebooks/train_m3_colab.ipynb` to use `subprocess.run(..., check=True)` (with `--upgrade`) and fail explicitly if `m3_val.csv` or `m3_test.csv` is missing during export.
-- **2026-12-25 20:41:** Fixed M3 epoch-1 non-finite loss on Colab (caused by `microsoft/deberta-v3-base` loading as `torch.float16` master weights) by casting `text_encoder.float()` after loading, setting `AdamW(..., eps=1e-6)`, and adding diagnostic fields (`epoch`, `batch`, `amp`, `text_dtype`, `logits_finite`) to the non-finite loss error message.
-- **2026-12-26 01:38:** Added backward-compatible anti-overfitting and anti-dominance options (`label_smoothing`, `aux_tab_loss_weight`, `text_modality_dropout`) to `M3DebertaGmuModel`, configured `m3_tuned` ablation in `configs/colab.yaml`, added commented `m3_tuned` `precomputed` slot in `configs/benchmark.yaml`, and parameterized `notebooks/train_m3_colab.ipynb` with `MODEL_NAME = "m3_tuned"`. See Section 9.
-- **2026-12-26 02:11:** Documented final `m3` / `m3_tuned` benchmark findings in `documents/m3_report.md` and implemented M4 (`m4_tabllm_lora`) adapter (`Qwen/Qwen2.5-3B-Instruct`, 4-bit QLoRA, TabLLM table-to-text serialization + verbalizer logits over A/B/C), registered in `model_registry.py`, configured in `configs/colab.yaml`, and added `notebooks/train_m4_colab.ipynb`. See Section 10.
-- **2026-12-26 02:55:** Optimized M4 training speed on Colab T4 by computing `lm_head` only on the final non-pad token, switching to dynamic per-batch padding, disabling `gradient_checkpointing`, lowering `max_length=384` and `epochs=4`, and adding flushed batch/epoch progress logs. See Section 10.
+- **2026-12-25 01:06:** Bổ sung file `AGENTS.md` mô tả kiến trúc Hexagonal, ranh giới dữ liệu (`datasets/raw/` vs `datasets/processed/`), các bất biến kiến trúc, CLI `bc` và các phần chưa làm. Thiết lập quy tắc bắt buộc về bảo mật `.env`/secret, lập kế hoạch trước khi sửa code, comment 1 dòng tối giản và tự động ghi log quyết định vào `DECISION_HISTORY.md`. Xem Mục 7.
+- **2026-12-25 03:02:** Triển khai adapter M2 (`m2_bert_catboost`) chạy local dùng embedding `bert-base-uncased` đóng băng với masked mean pooling (`max_length=256`, `batch_size=32`, `device=auto`) kết hợp `cat_features` nguyên bản của CatBoost (`auto_class_weights="Balanced"`, `depth_grid=[4, 6]`, dừng sớm theo `val` Macro-F1). Đăng ký vào `model_registry.py` và cấu hình trong `configs/benchmark.yaml`. Xem Mục 8.
+- **2026-12-25 19:52:** Triển khai adapter M3 (`m3_deberta_gmu`) để huấn luyện trên GPU Google Colab (`microsoft/deberta-v3-base` + FT-Transformer + GMU, tốc độ học phân tầng, CE cân bằng lớp, mặc định `amp="off"`, hỗ trợ `freeze_layers`), đăng ký vào `model_registry.py`, tạo `configs/colab.yaml`, thêm sẵn slot `precomputed` ở dạng comment trong `configs/benchmark.yaml`, bổ sung `sentencepiece`/`protobuf` vào nhóm `deep` trong `pyproject.toml`, và tạo `notebooks/train_m3_colab.ipynb`. Xem Mục 9.
+- **2026-12-25 20:35:** Ghim phiên bản `protobuf>=7.36.1` trong nhóm `deep` của `pyproject.toml` để xử lý lỗi lệch phiên bản gencode/runtime của `sentencepiece` trên Colab (`6.33.6`), đồng thời siết chặt `notebooks/train_m3_colab.ipynb` dùng `subprocess` kiểm tra mã thoát và báo lỗi rõ nếu thiếu `m3_val.csv` hoặc `m3_test.csv` khi xuất kết quả.
+- **2026-12-25 20:41:** Sửa lỗi loss `NaN` ở epoch 1 của M3 trên Colab (do `microsoft/deberta-v3-base` nạp trọng số gốc ở `torch.float16`) bằng cách ép `text_encoder.float()` ngay sau khi nạp, đặt `AdamW(..., eps=1e-6)`, và bổ sung thông tin chẩn đoán (`epoch`, `batch`, `amp`, `text_dtype`, `logits_finite`) vào thông báo lỗi.
+- **2026-12-26 01:38:** Bổ sung các tùy chọn chống overfitting và chống lấn át nhánh văn bản tương thích ngược (`label_smoothing`, `aux_tab_loss_weight`, `text_modality_dropout`) vào `M3DebertaGmuModel`, cấu hình bản ablation `m3_tuned` trong `configs/colab.yaml`, thêm slot `m3_tuned` vào `configs/benchmark.yaml`, và tham số hóa `notebooks/train_m3_colab.ipynb` với `MODEL_NAME = "m3_tuned"`. Xem Mục 9.
+- **2026-12-26 02:11:** Tổng kết kết quả thực nghiệm `m3` / `m3_tuned` vào `documents/m3_report.md` và triển khai adapter M4 (`m4_tabllm_lora`: `Qwen/Qwen2.5-3B-Instruct`, 4-bit QLoRA, tuần tự hóa bảng thành văn bản theo TabLLM + verbalizer logits trên 3 nhãn A/B/C), đăng ký vào `model_registry.py`, cấu hình trong `configs/colab.yaml`, và tạo `notebooks/train_m4_colab.ipynb`. Xem Mục 10.
+- **2026-12-26 02:55:** Tối ưu tốc độ huấn luyện M4 trên Colab T4 bằng cách chỉ tính `lm_head` tại vị trí token không-padding cuối cùng, chuyển sang dynamic padding theo từng batch, tắt thử `gradient_checkpointing`, giảm `max_length=384` và `epochs=4`, đồng thời bổ sung log tiến độ trực tiếp theo batch/epoch. Xem Mục 10.
+- **2026-12-26 12:10:** Bật lại `gradient_checkpointing=true` cho `m4` trong `configs/colab.yaml` để khớp với lượt chạy thành công trên Colab T4 (tắt gây tràn 16 GB VRAM) và kích hoạt `m4` (`precomputed`) trong `configs/benchmark.yaml`.
+- **2026-12-26 12:15:** Hoàn tất đánh giá toàn bộ 4 trường phái (`m1`, `m2`, `m3`, `m3_tuned`, `m4`) và viết báo cáo `documents/m4_report.md`. `m4` dẫn đầu toàn cục với Macro-F1 `0.831 [0.783, 0.877]`, chênh lệch `val → test` chỉ `0.006`, `0` lỗi đối cực và đạt `93.3%` độ chính xác trên nhóm `Late_Bloomer`. Xem Mục 10.
+- **2026-12-26 14:08:** Bổ sung 2 báo cáo đối sánh tổng hợp (`documents/benchmark_comparison_report.md`, `documents/benchmark_comparison_simple.md`) và chính thức ghi nhận quyết định chọn `m4` (`m4_tabllm_lora`) làm mô hình chính để cải tiến tiếp cùng lộ trình ablation theo từng giai đoạn (`A1–A3`, `B1–B4`, `C1–C4`) — mới dừng ở mức lưu tài liệu, chưa thay đổi code. Xem Mục 11.
+- **2026-12-26 14:10:** Chuyển toàn bộ các mục tiếng Anh (Mục 7–11 và các dòng Changelog từ 2026-12-25) trong `DECISION_HISTORY.md` sang tiếng Việt để đồng nhất ngôn ngữ toàn file theo yêu cầu người dùng.
+- **2026-12-26 14:38:** Chốt quy trình thực nghiệm **Flow 2 (2 Pha niêm phong tập `test`)** để chống rò rỉ/overfit tập `test`. Rà soát độc lập trên `train` + `val` (`N=116`), loại bỏ các hạng mục nhiễm `test` / ngoài phạm vi (`A1`, `A3`/`A3_raw`, `B3`, `C4`, chi tiết `"Unfortunately"` trong `B2`), tách `B4` sang tính năng Demo, và chuẩn hóa lộ trình cải tiến sạch `M4-V1` → `M4-V5` trong `DECISION_HISTORY.md` và `documents/m4_report.md`. Xem Mục 11.
+- **2026-12-26 15:00:** Triển khai & đánh giá Pha 1 **`M4-V1`** (`class_prior_calibration`, `l2_reg=0.002`) hoàn toàn trên `val` (niêm phong `test`). Thêm adapter `class_prior_calibration.py`, đăng ký vào `model_registry.py` và cấu hình `m4_v1` trong `configs/benchmark.yaml`. Kết quả `val`: `weights=[2.6, 1.2, 1.0]`, Macro-F1 `0.837 → 0.846` (5-fold CV `0.848`), NLL `0.390 → 0.367` (CV `0.370`), Brier `0.230 → 0.221`, ECE `0.056 → 0.055`, tăng F1 cả 3 lớp (`[0.879, 0.769, 0.889]`). Quyết định: **Giữ**; cập nhật `documents/m4_report.md` Mục 5.2, 5.3, 5.5. Xem Mục 11.
+- **2026-12-26 15:14:** Cài đặt **`M4-V2`** (`include_feature_hints=true`, tương thích ngược mặc định `False`) trong `m4_tabllm_lora.py`, thêm cấu hình `m4_v2` vào `configs/colab.yaml`, slot comment vào `configs/benchmark.yaml`, và cập nhật `notebooks/train_m4_colab.ipynb` theo đúng Flow 2 (`MODEL_NAME="m4_v2"`, chỉ chấm `--split val` và xuất thầm `m4_v2_test.csv` không tính điểm `test`). Sẵn sàng chạy trên Colab GPU. Xem Mục 11.
+- **2026-12-26 15:27:** Tách `M4-V5` thành **`M4-V5a`** (Attention-only LoRA `q/k/v/o_proj`, `r=8`, `alpha=16`, giữ nguyên prompt gốc `include_feature_hints=false`) và **`M4-V5b`** (Multi-Seed 3 seed cuối Pha 1). Đưa `m4_v5a` lên chạy trước `m4_v2` để kiểm chứng tốc độ và chất lượng `val`; cập nhật `configs/colab.yaml`, `configs/benchmark.yaml`, `notebooks/train_m4_colab.ipynb`, `documents/m4_report.md` và `DECISION_HISTORY.md`. Xem Mục 11.

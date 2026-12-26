@@ -37,6 +37,18 @@ def _m4_tabllm_lora(name: str, config: Mapping[str, Any], root: Path) -> Scoring
     return M4TabLlmLoraModel(name=name, **config.get("params", {}))
 
 
+def _class_prior_calibration(name: str, config: Mapping[str, Any], root: Path) -> ScoringModel:
+    from benchmark_candidate.adapters.driven.models.class_prior_calibration import ClassPriorCalibrationModel
+
+    files = config["predictions"]
+    files = [files] if isinstance(files, str) else list(files)
+    return ClassPriorCalibrationModel(
+        name=name,
+        prediction_files=[root / f for f in files],
+        **config.get("params", {}),
+    )
+
+
 def _precomputed(name: str, config: Mapping[str, Any], root: Path) -> ScoringModel:
     from benchmark_candidate.adapters.driven.models.precomputed_predictions import PrecomputedPredictionsModel
 
@@ -50,5 +62,6 @@ MODEL_FACTORIES: Mapping[str, ModelFactory] = {
     "m2_bert_catboost": _m2_bert_catboost,
     "m3_deberta_gmu": _m3_deberta_gmu,
     "m4_tabllm_lora": _m4_tabllm_lora,
+    "class_prior_calibration": _class_prior_calibration,
     "precomputed": _precomputed,
 }

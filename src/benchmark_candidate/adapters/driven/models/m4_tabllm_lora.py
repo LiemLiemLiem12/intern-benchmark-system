@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import random
-from typing import Any, Sequence
+from typing import Any, Mapping, Sequence
 
 from benchmark_candidate.application.errors import ModelArtifactMissingError
 from benchmark_candidate.application.ports.outbound.model_artifact_store import ModelArtifactStore
@@ -21,9 +22,74 @@ _LABEL_TEXTS_SPACE = (" A", " B", " C")
 _LABEL_TEXTS_PLAIN = ("A", "B", "C")
 
 
-def serialize_candidate(candidate: Candidate) -> str:
+def _mean_and_std(values: Sequence[float]) -> tuple[float, float]:
+    """Compute sample mean and standard deviation with safe non-zero floor."""
+    mean = sum(values) / max(len(values), 1)
+    if len(values) < 2:
+        return mean, 1.0
+    var = sum((x - mean) ** 2 for x in values) / (len(values) - 1)
+    return mean, max(math.sqrt(var), 1e-6)
+
+
+def _quantile(sorted_values: Sequence[float], q: float) -> float:
+    """Compute a simple index-based quantile on pre-sorted values."""
+    idx = min(max(int(q * len(sorted_values)), 0), len(sorted_values) - 1)
+    return float(sorted_values[idx])
+
+
+def _fit_hint_stats(train: Sequence[LabeledCandidate]) -> dict[str, float]:
+    """Fit rating-vs-KPI z-score statistics on the training split only."""
+    kpis = [float(item.candidate.features.kpi_execution_score) for item in train]
+    ratings = [float(item.candidate.features.mentor_rating) for item in train]
+    kpi_mean, kpi_std = _mean_and_std(kpis)
+    rating_mean, rating_std = _mean_and_std(ratings)
+    gaps = sorted(
+        (r - rating_mean) / rating_std - (k - kpi_mean) / kpi_std
+        for k, r in zip(kpis, ratings)
+    )
+    return {
+        "kpi_mean": round(kpi_mean, 4),
+        "kpi_std": round(kpi_std, 4),
+        "rating_mean": round(rating_mean, 4),
+        "rating_std": round(rating_std, 4),
+        "gap_low": round(_quantile(gaps, 0.10), 4),
+        "gap_high": round(_quantile(gaps, 0.90), 4),
+    }
+
+
+def _format_hint_block(candidate: Candidate, hint_stats: Mapping[str, float]) -> str:
+    """Format attendance tier and train-normalized rating-vs-KPI discrepancy lines."""
+    f = candidate.features
+    att = float(f.attendance_rate)
+    if att < 60.0:
+        att_tier = "Critical (<60%)"
+    elif att < 75.0:
+        att_tier = "Warning (60-74.99%)"
+    else:
+        att_tier = "Acceptable (>=75%)"
+    z_kpi = (float(f.kpi_execution_score) - hint_stats["kpi_mean"]) / hint_stats["kpi_std"]
+    z_rating = (float(f.mentor_rating) - hint_stats["rating_mean"]) / hint_stats["rating_std"]
+    z_gap = z_rating - z_kpi
+    if z_gap >= hint_stats["gap_high"]:
+        gap_status = "rating notably higher than KPI"
+    elif z_gap <= hint_stats["gap_low"]:
+        gap_status = "rating notably lower than KPI"
+    else:
+        gap_status = "aligned"
+    return (
+        "Quantitative summary:\n"
+        f"- Attendance tier: {att_tier}\n"
+        f"- Rating vs KPI gap (z-score): {z_gap:+.2f} ({gap_status})\n\n"
+    )
+
+
+def serialize_candidate(
+    candidate: Candidate,
+    hint_stats: Mapping[str, float] | None = None,
+) -> str:
     """Format a candidate's 14 tabular features and review text as a TabLLM prompt."""
     f = candidate.features
+    hint_block = _format_hint_block(candidate, hint_stats) if hint_stats is not None else ""
     return (
         "Evaluate the end-of-internship candidate and choose one decision:\n"
         "A) End_No_Offer\n"
@@ -45,6 +111,7 @@ def serialize_candidate(candidate: Candidate) -> str:
         f"- Mentor rating (1-5): {f.mentor_rating:.2f}\n"
         f"- KPI execution score (0-100): {f.kpi_execution_score:.2f}\n"
         f"- Mentor review: {candidate.review.text}\n\n"
+        f"{hint_block}"
         "Decision (answer with a single letter A, B, or C):"
     )
 
@@ -106,6 +173,7 @@ class M4TabLlmLoraModel:
         ),
         use_4bit: bool = True,
         gradient_checkpointing: bool = True,
+        include_feature_hints: bool = False,
         seed: int = 42,
         device: str = "auto",
     ) -> None:
@@ -129,11 +197,13 @@ class M4TabLlmLoraModel:
         self._target_modules = tuple(str(m) for m in target_modules)
         self._use_4bit = bool(use_4bit)
         self._gradient_checkpointing = bool(gradient_checkpointing)
+        self._include_feature_hints = bool(include_feature_hints)
         self._seed = int(seed)
         self._device_preference = str(device)
         self._tokenizer: Any | None = None
         self._model: Any | None = None
         self._label_token_ids: list[int] | None = None
+        self._hint_stats: dict[str, float] | None = None
         self._resolved_device_cache: str | None = None
 
     def _resolve_device(self) -> str:
@@ -186,7 +256,7 @@ class M4TabLlmLoraModel:
         shuffle: bool,
     ):
         """Tokenize serialized TabLLM prompts into a dynamically padded DataLoader."""
-        prompts = [serialize_candidate(c) for c in candidates]
+        prompts = [serialize_candidate(c, hint_stats=self._hint_stats) for c in candidates]
         return self._make_dynamic_loader(prompts, labels=labels, shuffle=shuffle)
 
     def _make_dynamic_loader(
@@ -310,6 +380,7 @@ class M4TabLlmLoraModel:
         self._tokenizer = tokenizer
         self._label_token_ids = _resolve_label_token_ids(tokenizer)
 
+        self._hint_stats = _fit_hint_stats(train) if self._include_feature_hints else None
         train_loader = self._build_loader(train_candidates, y_train, shuffle=True)
         val_loader = self._build_loader(val_candidates, y_val, shuffle=False)
 
@@ -356,8 +427,8 @@ class M4TabLlmLoraModel:
         n_trainable = sum(p.numel() for p in trainable_params)
         print(
             f"[{self.name}] device={device} use_4bit={self._use_4bit and device.startswith('cuda')} "
-            f"grad_ckpt={self._gradient_checkpointing} trainable={n_trainable:,} "
-            f"batches/epoch={len(train_loader)} epochs={self._epochs}",
+            f"grad_ckpt={self._gradient_checkpointing} feature_hints={self._include_feature_hints} "
+            f"trainable={n_trainable:,} batches/epoch={len(train_loader)} epochs={self._epochs}",
             flush=True,
         )
 
@@ -439,6 +510,8 @@ class M4TabLlmLoraModel:
                 "best_epoch": best_epoch,
                 "epochs_ran": len(history),
                 "label_token_ids": self._label_token_ids,
+                "include_feature_hints": self._include_feature_hints,
+                "hint_stats": self._hint_stats,
                 "device": device,
                 "history": history,
             },
@@ -477,6 +550,8 @@ class M4TabLlmLoraModel:
             "target_modules": list(self._target_modules),
             "use_4bit": self._use_4bit,
             "gradient_checkpointing": self._gradient_checkpointing,
+            "include_feature_hints": self._include_feature_hints,
+            "hint_stats": self._hint_stats,
             "seed": self._seed,
             "device": self._device_preference,
             "label_token_ids": self._label_token_ids,
@@ -506,6 +581,13 @@ class M4TabLlmLoraModel:
         self._target_modules = tuple(str(m) for m in metadata["target_modules"])
         self._use_4bit = bool(metadata.get("use_4bit", True))
         self._gradient_checkpointing = bool(metadata.get("gradient_checkpointing", True))
+        self._include_feature_hints = bool(metadata.get("include_feature_hints", False))
+        raw_hint_stats = metadata.get("hint_stats")
+        self._hint_stats = (
+            {str(k): float(v) for k, v in raw_hint_stats.items()}
+            if isinstance(raw_hint_stats, dict)
+            else None
+        )
         self._seed = int(metadata.get("seed", 42))
         self._device_preference = str(metadata.get("device", "auto"))
         self._resolved_device_cache = None
