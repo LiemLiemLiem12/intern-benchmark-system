@@ -57,10 +57,15 @@ models:
       cv_folds: 5
       seed: 42
 
-  # M4-V2: train on Colab (configs/colab.yaml), then uncomment after downloading exports.
-  # m4_v2:
+  # M4-V2: trained on Colab (configs/colab.yaml) and exported to runs/predictions/.
+  m4_v2:
+    adapter: precomputed
+    predictions: [runs/predictions/m4_v2_val.csv, runs/predictions/m4_v2_test.csv]
+
+  # M4-V3: train on Colab (configs/colab.yaml), then uncomment after downloading exports.
+  # m4_v3:
   #   adapter: precomputed
-  #   predictions: [runs/predictions/m4_v2_val.csv, runs/predictions/m4_v2_test.csv]
+  #   predictions: [runs/predictions/m4_v3_val.csv, runs/predictions/m4_v3_test.csv]
 
   # M4-V5a: attention-only LoRA (r=8) speed check on Colab (configs/colab.yaml).
   # m4_v5a:

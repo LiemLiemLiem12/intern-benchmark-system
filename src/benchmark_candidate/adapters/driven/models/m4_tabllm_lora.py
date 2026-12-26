@@ -20,6 +20,15 @@ _ADAPTER_DIR = "adapter"
 _META_ARTIFACT = "metadata.json"
 _LABEL_TEXTS_SPACE = (" A", " B", " C")
 _LABEL_TEXTS_PLAIN = ("A", "B", "C")
+_RUBRIC_BLOCK = (
+    "Evaluation guidelines:\n"
+    "- Balance both execution performance (KPI, completion time, attendance) "
+    "and growth potential (tasks completed, training hours, job involvement).\n"
+    "- Do not rely only on polite phrasing or isolated harsh remarks when objective metrics disagree.\n"
+    "- Choose A when performance or potential is insufficient; B for steady contributors with moderate "
+    "metrics or developing high-potential interns; C only when metrics clearly show both high "
+    "performance and strong potential.\n\n"
+)
 
 
 def _mean_and_std(values: Sequence[float]) -> tuple[float, float]:
@@ -86,15 +95,18 @@ def _format_hint_block(candidate: Candidate, hint_stats: Mapping[str, float]) ->
 def serialize_candidate(
     candidate: Candidate,
     hint_stats: Mapping[str, float] | None = None,
+    include_rubric: bool = False,
 ) -> str:
     """Format a candidate's 14 tabular features and review text as a TabLLM prompt."""
     f = candidate.features
+    rubric_block = _RUBRIC_BLOCK if include_rubric else ""
     hint_block = _format_hint_block(candidate, hint_stats) if hint_stats is not None else ""
     return (
         "Evaluate the end-of-internship candidate and choose one decision:\n"
         "A) End_No_Offer\n"
         "B) Extend_Internship\n"
         "C) Convert_Fulltime\n\n"
+        f"{rubric_block}"
         "Candidate profile:\n"
         f"- Department: {f.department}\n"
         f"- Education level: {f.education_level}\n"
@@ -174,6 +186,7 @@ class M4TabLlmLoraModel:
         use_4bit: bool = True,
         gradient_checkpointing: bool = True,
         include_feature_hints: bool = False,
+        include_rubric: bool = False,
         seed: int = 42,
         device: str = "auto",
     ) -> None:
@@ -198,6 +211,7 @@ class M4TabLlmLoraModel:
         self._use_4bit = bool(use_4bit)
         self._gradient_checkpointing = bool(gradient_checkpointing)
         self._include_feature_hints = bool(include_feature_hints)
+        self._include_rubric = bool(include_rubric)
         self._seed = int(seed)
         self._device_preference = str(device)
         self._tokenizer: Any | None = None
@@ -256,7 +270,10 @@ class M4TabLlmLoraModel:
         shuffle: bool,
     ):
         """Tokenize serialized TabLLM prompts into a dynamically padded DataLoader."""
-        prompts = [serialize_candidate(c, hint_stats=self._hint_stats) for c in candidates]
+        prompts = [
+            serialize_candidate(c, hint_stats=self._hint_stats, include_rubric=self._include_rubric)
+            for c in candidates
+        ]
         return self._make_dynamic_loader(prompts, labels=labels, shuffle=shuffle)
 
     def _make_dynamic_loader(
@@ -428,7 +445,8 @@ class M4TabLlmLoraModel:
         print(
             f"[{self.name}] device={device} use_4bit={self._use_4bit and device.startswith('cuda')} "
             f"grad_ckpt={self._gradient_checkpointing} feature_hints={self._include_feature_hints} "
-            f"trainable={n_trainable:,} batches/epoch={len(train_loader)} epochs={self._epochs}",
+            f"rubric={self._include_rubric} trainable={n_trainable:,} "
+            f"batches/epoch={len(train_loader)} epochs={self._epochs}",
             flush=True,
         )
 
@@ -511,6 +529,7 @@ class M4TabLlmLoraModel:
                 "epochs_ran": len(history),
                 "label_token_ids": self._label_token_ids,
                 "include_feature_hints": self._include_feature_hints,
+                "include_rubric": self._include_rubric,
                 "hint_stats": self._hint_stats,
                 "device": device,
                 "history": history,
@@ -551,6 +570,7 @@ class M4TabLlmLoraModel:
             "use_4bit": self._use_4bit,
             "gradient_checkpointing": self._gradient_checkpointing,
             "include_feature_hints": self._include_feature_hints,
+            "include_rubric": self._include_rubric,
             "hint_stats": self._hint_stats,
             "seed": self._seed,
             "device": self._device_preference,
@@ -582,6 +602,7 @@ class M4TabLlmLoraModel:
         self._use_4bit = bool(metadata.get("use_4bit", True))
         self._gradient_checkpointing = bool(metadata.get("gradient_checkpointing", True))
         self._include_feature_hints = bool(metadata.get("include_feature_hints", False))
+        self._include_rubric = bool(metadata.get("include_rubric", False))
         raw_hint_stats = metadata.get("hint_stats")
         self._hint_stats = (
             {str(k): float(v) for k, v in raw_hint_stats.items()}
