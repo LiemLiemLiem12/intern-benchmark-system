@@ -72,6 +72,20 @@ models:
   #   adapter: precomputed
   #   predictions: [runs/predictions/m4_v4_val.csv, runs/predictions/m4_v4_test.csv]
 
+  # M4-V5b: extra seeds for M4-V2 (train on Colab) + equal-weight 3-seed ensemble.
+  # m4_v2_s123:
+  #   adapter: precomputed
+  #   predictions: [runs/predictions/m4_v2_s123_val.csv, runs/predictions/m4_v2_s123_test.csv]
+  # m4_v2_s2026:
+  #   adapter: precomputed
+  #   predictions: [runs/predictions/m4_v2_s2026_val.csv, runs/predictions/m4_v2_s2026_test.csv]
+  # m4_v5b:
+  #   adapter: probability_ensemble
+  #   prediction_groups:
+  #     - [runs/predictions/m4_v2_val.csv, runs/predictions/m4_v2_test.csv]
+  #     - [runs/predictions/m4_v2_s123_val.csv, runs/predictions/m4_v2_s123_test.csv]
+  #     - [runs/predictions/m4_v2_s2026_val.csv, runs/predictions/m4_v2_s2026_test.csv]
+
   # M4-V5a: attention-only LoRA (r=8) speed check on Colab (configs/colab.yaml).
   # m4_v5a:
   #   adapter: precomputed

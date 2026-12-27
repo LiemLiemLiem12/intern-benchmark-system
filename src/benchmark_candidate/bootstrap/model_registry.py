@@ -49,6 +49,14 @@ def _class_prior_calibration(name: str, config: Mapping[str, Any], root: Path) -
     )
 
 
+def _probability_ensemble(name: str, config: Mapping[str, Any], root: Path) -> ScoringModel:
+    from benchmark_candidate.adapters.driven.models.probability_ensemble import ProbabilityEnsembleModel
+
+    groups = config["prediction_groups"]
+    member_files = [[root / f for f in ([g] if isinstance(g, str) else list(g))] for g in groups]
+    return ProbabilityEnsembleModel(name=name, member_prediction_files=member_files)
+
+
 def _precomputed(name: str, config: Mapping[str, Any], root: Path) -> ScoringModel:
     from benchmark_candidate.adapters.driven.models.precomputed_predictions import PrecomputedPredictionsModel
 
@@ -63,5 +71,6 @@ MODEL_FACTORIES: Mapping[str, ModelFactory] = {
     "m3_deberta_gmu": _m3_deberta_gmu,
     "m4_tabllm_lora": _m4_tabllm_lora,
     "class_prior_calibration": _class_prior_calibration,
+    "probability_ensemble": _probability_ensemble,
     "precomputed": _precomputed,
 }

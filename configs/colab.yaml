@@ -177,3 +177,51 @@ models:
       include_rubric: false
       seed: 42
       device: auto
+
+  m4_v2_s123:
+    adapter: m4_tabllm_lora
+    params:
+      llm_model_name: Qwen/Qwen2.5-3B-Instruct
+      max_length: 384
+      batch_size: 4
+      grad_accum_steps: 4
+      epochs: 4
+      patience: 2
+      lr: 1.5e-4
+      weight_decay: 0.01
+      warmup_ratio: 0.1
+      max_grad_norm: 1.0
+      label_smoothing: 0.05
+      lora_r: 16
+      lora_alpha: 32
+      lora_dropout: 0.1
+      use_4bit: true
+      gradient_checkpointing: true
+      include_feature_hints: true
+      include_rubric: false
+      seed: 123
+      device: auto
+
+  m4_v2_s2026:
+    adapter: m4_tabllm_lora
+    params:
+      llm_model_name: Qwen/Qwen2.5-3B-Instruct
+      max_length: 384
+      batch_size: 4
+      grad_accum_steps: 4
+      epochs: 4
+      patience: 2
+      lr: 1.5e-4
+      weight_decay: 0.01
+      warmup_ratio: 0.1
+      max_grad_norm: 1.0
+      label_smoothing: 0.05
+      lora_r: 16
+      lora_alpha: 32
+      lora_dropout: 0.1
+      use_4bit: true
+      gradient_checkpointing: true
+      include_feature_hints: true
+      include_rubric: false
+      seed: 2026
+      device: auto
