@@ -14,7 +14,7 @@
 | `val.csv` | `116` | Tập tinh chỉnh tham số / Early Stopping (ghép từ `archive/validation_set.csv`). |
 | `test.csv` | `221` | Tập kiểm thử độc lập để Benchmark (ghép 1-1 từ `archive/test_set.csv`, 100% đã được con người kiểm duyệt `reviewed=True`). |
 | `benchmark_intern_multimodal_full.csv` | `991` | Bản gộp cả 3 tập (có thêm cột `split`) phục vụ vẽ biểu đồ thống kê EDA cho báo cáo KLTN. |
-| `lineage_and_audit.csv` | `991` | Bảng truy vết ID gốc (`source_review_id`, `source_intern_id`, `source_ext_emp_id`, `source_ibm_emp_no`), nhãn `nine_box_category` ẩn và `pairing_profile`. **Lưu ý:** Không đưa file này vào làm feature khi train để tránh rò rỉ nhãn. |
+| `lineage_and_audit.csv` | `991` | Bảng truy vết ID gốc (`source_review_id`, `source_intern_id`, `source_ext_emp_id`, `source_ibm_emp_no`), nhãn `nine_box_category` ẩn, `pairing_profile` và 3 cột nguồn năm thô (`raw_projects_handled`, `raw_sick_days`, `raw_training_hours`) chỉ để đối chiếu. **Lưu ý:** Không đưa file này vào làm feature khi train để tránh rò rỉ nhãn. |
 | `dropped_reviews_log.csv` | `6` | Nhật ký các dòng văn bản gốc bị loại bỏ (5 mẫu lạc đề thể thao/trường học, 1 mẫu trùng lặp nội dung sau ẩn danh). |
 | `dataset_summary.json` | - | Thống kê tổng hợp dạng JSON. |
 
@@ -31,11 +31,11 @@
 3. `work_mode` *(Categorical - 2 giá trị)*: Hình thức thực tập (`Full-time` nếu `>= 36h/tuần`, `Part-time` nếu `< 36h/tuần`).
 4. `work_hours_per_week` *(Numeric, `24–45`)*: Số giờ thực tập trung bình mỗi tuần.
 5. `remote_work_pct` *(Numeric, `0/25/50/75/100`)*: Tỷ lệ thời gian làm việc từ xa (%).
-6. `tasks_completed_3m` *(Numeric, `1–14`)*: Số lượng đầu việc/tiểu dự án hoàn thành trong kỳ thực tập 3 tháng.
+6. `tasks_per_month` *(Numeric, `0.00–4.08`, TB `1.95`)*: Số lượng đầu việc/tiểu dự án hoàn thành trung bình mỗi tháng (`Projects_Handled / 12.0`).
 7. `completion_time` *(Numeric, `1.00–7.00`)*: Thời gian trung bình hoàn thành một đầu việc chuẩn *(giá trị càng nhỏ tốc độ thực thi càng nhanh)*.
 8. `attendance_rate` *(Numeric, `15.0–100.0`)*: Tỷ lệ chuyên cần thực tế (%).
-9. `sick_days_3m` *(Numeric, `0–5`)*: Số ngày nghỉ ốm/nghỉ đột xuất trong kỳ thực tập 3 tháng.
-10. `training_hours_3m` *(Numeric, `0.0–24.8`)*: Tổng số giờ tham gia đào tạo nội bộ / tự học có ghi nhận trong 3 tháng.
+9. `sick_day_rate_pct` *(Numeric, `0.00–5.38`, TB `2.30`)*: Tỷ lệ ngày nghỉ ốm/nghỉ đột xuất trên tổng số ngày làm việc trong năm (`100 × Sick_Days / 260.0`, đơn vị `%`).
+10. `training_time_ratio_pct` *(Numeric, `0.00–7.61`, TB `2.83`)*: Tỷ lệ tổng giờ làm việc dành cho đào tạo nội bộ / tự học (`100 × Training_Hours / (work_hours_per_week × 52.0)`, đơn vị `%`).
 11. `job_involvement` *(Ordinal, `1–4`)*: Mức độ dấn thân và chủ động trong công việc.
 12. `teamwork_satisfaction` *(Ordinal, `1–4`)*: Đánh giá mức độ phối hợp nhóm & hòa nhập đồng nghiệp.
 13. `mentor_rating` *(Numeric, `1.00–5.00`)*: Điểm đánh giá cảm tính của Mentor trên thang 5 *(có chứa thiên kiến nương tay hoặc khắt khe thực tế)*.

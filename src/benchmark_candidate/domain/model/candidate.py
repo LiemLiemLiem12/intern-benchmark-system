@@ -17,11 +17,11 @@ class TabularFeatures:
     work_mode: str
     work_hours_per_week: float
     remote_work_pct: float
-    tasks_completed_3m: float
+    tasks_per_month: float
     completion_time: float
     attendance_rate: float
-    sick_days_3m: float
-    training_hours_3m: float
+    sick_day_rate_pct: float
+    training_time_ratio_pct: float
     job_involvement: float
     teamwork_satisfaction: float
     mentor_rating: float

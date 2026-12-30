@@ -28,6 +28,8 @@ RAW_DIR = BASE_DIR / "datasets" / "raw"
 PROCESSED_DIR = BASE_DIR / "datasets" / "processed"
 
 SEED = 42
+ANNUAL_WEEKS = 52.0
+ANNUAL_WORK_DAYS = 260.0
 
 ALL_DEPARTMENTS = [
     "IT",
@@ -360,13 +362,12 @@ def load_extended_hr_pool(rng: random.Random) -> dict[tuple[str, int], list[dict
             hrs_week = int(float(r["Work_Hours_Per_Week"]))
             remote_pct = int(float(r["Remote_Work_Frequency"]))
 
-            # Normalize annual figures to a 3-month (1-quarter) internship window
-            tasks_3m = max(1, min(14, round(proj_raw / 4)))
-            train_3m = round(train_raw / 4.0, 1)
-            sick_3m = min(5, round(sick_raw / 3.5))
             # Scale 30..60 corporate hours to realistic 24..45 intern hours/week
             intern_hrs = round(24 + (hrs_week - 30) * (21.0 / 30.0))
             work_mode = "Full-time" if intern_hrs >= 36 else "Part-time"
+            tasks_per_month = round(proj_raw / 12.0, 2)
+            sick_day_rate_pct = round(100.0 * sick_raw / ANNUAL_WORK_DAYS, 2)
+            training_time_ratio_pct = round(100.0 * train_raw / (intern_hrs * ANNUAL_WEEKS), 2)
 
             # Composite initiative score for potential_class stratification
             potential_index = 0.65 * (train_raw / 99.0) + 0.35 * (proj_raw / 49.0)
@@ -379,9 +380,12 @@ def load_extended_hr_pool(rng: random.Random) -> dict[tuple[str, int], list[dict
                     "work_mode": work_mode,
                     "work_hours_per_week": intern_hrs,
                     "remote_work_pct": remote_pct,
-                    "tasks_completed_3m": tasks_3m,
-                    "training_hours_3m": train_3m,
-                    "sick_days_3m": sick_3m,
+                    "tasks_per_month": tasks_per_month,
+                    "sick_day_rate_pct": sick_day_rate_pct,
+                    "training_time_ratio_pct": training_time_ratio_pct,
+                    "raw_projects_handled": proj_raw,
+                    "raw_sick_days": sick_raw,
+                    "raw_training_hours": train_raw,
                     "potential_index": potential_index,
                 }
             )
@@ -569,8 +573,8 @@ def select_extended_record(
         r
         for r in pool
         if r["ext_emp_id"] not in used_ext_ids
-        and (not want_high_sick or r["sick_days_3m"] >= 2)
-        and (signals["attendance_issue"] or r["sick_days_3m"] <= 3)
+        and (not want_high_sick or r["raw_sick_days"] >= 6)
+        and (signals["attendance_issue"] or r["raw_sick_days"] <= 12)
     ]
     if not candidates:
         candidates = [r for r in pool if r["ext_emp_id"] not in used_ext_ids]
@@ -655,7 +659,7 @@ def compute_targets(
 
     # Holistic readiness_score (0..100) combining execution, potential, and discipline
     exec_comp = 0.45 * intern_rec["performance_score"]
-    pot_comp = 11.0 * pot_cls + 0.35 * ext_rec["training_hours_3m"] + 1.5 * ibm_rec["job_involvement"]
+    pot_comp = 11.0 * pot_cls + 0.0875 * ext_rec["raw_training_hours"] + 1.5 * ibm_rec["job_involvement"]
     att_comp = 0.15 * att + 1.5 * ibm_rec["teamwork_satisfaction"]
     raw_score = exec_comp + pot_comp + att_comp
     readiness_score = round(max(15.0, min(99.0, raw_score)), 2)
@@ -693,11 +697,11 @@ def process_all() -> None:
         "work_mode",
         "work_hours_per_week",
         "remote_work_pct",
-        "tasks_completed_3m",
+        "tasks_per_month",
         "completion_time",
         "attendance_rate",
-        "sick_days_3m",
-        "training_hours_3m",
+        "sick_day_rate_pct",
+        "training_time_ratio_pct",
         "job_involvement",
         "teamwork_satisfaction",
         "mentor_rating",
@@ -722,6 +726,9 @@ def process_all() -> None:
         "pairing_profile",
         "is_domain_specific_text",
         "scrubbed_label_leak",
+        "raw_projects_handled",
+        "raw_sick_days",
+        "raw_training_hours",
         "decision_label",
     ]
 
@@ -812,11 +819,11 @@ def process_all() -> None:
                 "work_mode": ext_rec["work_mode"],
                 "work_hours_per_week": ext_rec["work_hours_per_week"],
                 "remote_work_pct": ext_rec["remote_work_pct"],
-                "tasks_completed_3m": ext_rec["tasks_completed_3m"],
+                "tasks_per_month": ext_rec["tasks_per_month"],
                 "completion_time": intern_rec["completion_time"],
                 "attendance_rate": intern_rec["attendance"],
-                "sick_days_3m": ext_rec["sick_days_3m"],
-                "training_hours_3m": ext_rec["training_hours_3m"],
+                "sick_day_rate_pct": ext_rec["sick_day_rate_pct"],
+                "training_time_ratio_pct": ext_rec["training_time_ratio_pct"],
                 "job_involvement": ibm_rec["job_involvement"],
                 "teamwork_satisfaction": ibm_rec["teamwork_satisfaction"],
                 "mentor_rating": intern_rec["feedback_rating"],
@@ -843,6 +850,9 @@ def process_all() -> None:
                     "pairing_profile": profile,
                     "is_domain_specific_text": signals["is_domain_specific"],
                     "scrubbed_label_leak": was_scrubbed,
+                    "raw_projects_handled": ext_rec["raw_projects_handled"],
+                    "raw_sick_days": ext_rec["raw_sick_days"],
+                    "raw_training_hours": ext_rec["raw_training_hours"],
                     "decision_label": decision_label,
                 }
             )
